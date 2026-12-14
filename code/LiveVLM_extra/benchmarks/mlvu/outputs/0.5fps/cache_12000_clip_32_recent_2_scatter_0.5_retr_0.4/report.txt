@@ -1,0 +1,32 @@
+plotQA
+	Yes count: 401
+	All count: 539
+	Accuracy: 0.7439703153988868
+findNeedle
+	Yes count: 259
+	All count: 355
+	Accuracy: 0.7295774647887324
+topic_reasoning
+	Yes count: 232
+	All count: 263
+	Accuracy: 0.8821292775665399
+anomaly_reco
+	Yes count: 138
+	All count: 200
+	Accuracy: 0.69
+count
+	Yes count: 69
+	All count: 206
+	Accuracy: 0.33495145631067963
+ego
+	Yes count: 229
+	All count: 350
+	Accuracy: 0.6542857142857142
+order
+	Yes count: 125
+	All count: 259
+	Accuracy: 0.4826254826254826
+All
+	Yes count: 1453
+	All count: 2172
+	Accuracy: 0.6689686924493554

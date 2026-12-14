@@ -1,0 +1,20 @@
+diff --git a/video_qa/base.py b/video_qa/base.py
+index 608b7f9..0ac698b 100644
+--- a/video_qa/base.py
++++ b/video_qa/base.py
+@@ -152,9 +152,15 @@ class BaseVQA:
+ 
+     def analyze(self, debug=False):
+         video_annos = self.anno[:1] if debug else self.anno
++        partial_path = f'{self.save_dir}/{self.num_chunks}_{self.chunk_idx}.partial.jsonl'  # [vlm_agentic_rl] progress log
+         for video_sample in tqdm(video_annos):
+             logger.debug(f'video_id: {video_sample["video_id"]}')
++            n_before = {k: len(v) for k, v in self.record.items()}
+             self.analyze_a_video(video_sample)
++            with open(partial_path, 'a') as f:  # [vlm_agentic_rl] append this video's rows; computation unchanged
++                for k, rows in self.record.items():
++                    for row in rows[n_before.get(k, 0):]:
++                        f.write(json.dumps({**row, 'retrieve_size': k[0], 'chunk_size': k[1]}, default=str) + '\n')
+ 
+         dfs = []
+         for (retrieve_size, chunk_size), dict_list in self.record.items():

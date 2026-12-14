@@ -1,0 +1,915 @@
+<title>视频记忆压缩调研</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a toy home video plays at the top; the KV-cache explainer and every approach stage replay that same video in sync, one shared clock. */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --stage: #f7f9fb;
+  --fg: #131923;
+  --muted: #5a6473;
+  --line: #d6dce4;
+  --accent: #1d6c88;
+  --accent-soft: #dfeef3;
+  --key: #d0433a;
+  --good: #2c7a4d;
+  --good-soft: #e2f1e8;
+  --warn: #9c5d08;
+  --warn-soft: #f7ecd9;
+  --bad: #b02a22;
+  --bad-soft: #f8e3e1;
+  --chip: #eceff4;
+  --furn: #e7ebf0;
+  --s0: #8fa3ba;
+  --s1: #5ea597;
+  --s2: #d09f58;
+  --s3: #998bc3;
+  --font-display: "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-body: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1218; --surface: #151b23; --stage: #111720; --fg: #e5e9ef; --muted: #98a2b0; --line: #2c3540;
+    --accent: #5db2d0; --accent-soft: #163340; --key: #f06a5f;
+    --good: #6cc191; --good-soft: #17301f; --warn: #e0a64c; --warn-soft: #33270f; --bad: #ee7c73; --bad-soft: #3a1a18;
+    --chip: #1e2630; --furn: #1f2732; --s0: #6d8199; --s1: #4b8b7f; --s2: #b08744; --s3: #7e70a8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1218; --surface: #151b23; --stage: #111720; --fg: #e5e9ef; --muted: #98a2b0; --line: #2c3540;
+  --accent: #5db2d0; --accent-soft: #163340; --key: #f06a5f;
+  --good: #6cc191; --good-soft: #17301f; --warn: #e0a64c; --warn-soft: #33270f; --bad: #ee7c73; --bad-soft: #3a1a18;
+  --chip: #1e2630; --furn: #1f2732; --s0: #6d8199; --s1: #4b8b7f; --s2: #b08744; --s3: #7e70a8;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.65; }
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 56px;
+  display: flex; flex-direction: column; gap: 36px;
+}
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(26px, 4.2vw, 38px); line-height: 1.2; font-weight: 700; }
+h2 { font-size: 21px; line-height: 1.3; font-weight: 600; }
+h3 { font-size: 17px; line-height: 1.35; font-weight: 600; }
+p { margin: 0; }
+.mono { font-family: var(--font-mono); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lead { color: var(--muted); max-width: 66ch; }
+
+header { display: flex; flex-direction: column; gap: 14px; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; font-size: 13.5px; color: var(--muted); }
+.legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 24px; height: 18px; border-radius: 3px; position: relative; }
+.sw.key::after { content: ""; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--key); top: 2px; right: 2px; }
+.qpill { padding: 0 9px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 12.5px; line-height: 1.7; font-style: normal; }
+.toggle {
+  margin-left: auto; font: inherit; font-size: 13px;
+  padding: 5px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer;
+}
+.toggle:hover { border-color: var(--accent); color: var(--accent); }
+.toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+section { display: flex; flex-direction: column; gap: 14px; }
+.panel {
+  container-type: inline-size;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex; flex-direction: column; gap: 12px;
+  min-width: 0;
+}
+.panel .how { font-size: 14.5px; }
+.panel .who { font-size: 12.5px; color: var(--muted); }
+.panel.ours { border-color: var(--accent); }
+.panel.ours .eyebrow { color: var(--accent); }
+.panel .next { font-size: 13.5px; color: var(--muted); max-width: 80ch; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+/* Scene thumbnails (door, cabinet, fridge, sofa) drawn as inline SVG */
+.s0 { background-color: var(--s0); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30' fill='none' stroke='white' stroke-opacity='0.92' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='14' y='4' width='12' height='23' rx='1'/%3E%3Cpath d='M22.6 16h.2'/%3E%3C/svg%3E"); }
+.s1 { background-color: var(--s1); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30' fill='none' stroke='white' stroke-opacity='0.92' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='12' width='26' height='14' rx='1'/%3E%3Cpath d='M7 19h26M18 15.5h4M18 22.5h4'/%3E%3C/svg%3E"); }
+.s2 { background-color: var(--s2); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30' fill='none' stroke='white' stroke-opacity='0.92' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='13' y='3' width='14' height='24' rx='1.5'/%3E%3Cpath d='M13 11h14M16 6v2.5M16 14v4'/%3E%3C/svg%3E"); }
+.s3 { background-color: var(--s3); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30' fill='none' stroke='white' stroke-opacity='0.92' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17v-6h22v6M6 14v11h28V14M6 21h28'/%3E%3C/svg%3E"); }
+.s0, .s1, .s2, .s3 { background-repeat: no-repeat; background-position: center; background-size: 82% 82%; }
+
+/* Toy video player */
+.player { display: flex; flex-direction: column; gap: 10px; }
+.player svg { display: block; width: 100%; height: auto; background: var(--stage); border-radius: 8px; }
+.player .wall { fill: var(--stage); }
+.player .floor { stroke: var(--line); stroke-width: 2; }
+.player .furn { fill: var(--furn); stroke: var(--muted); stroke-width: 2; }
+.player .furn-line { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; }
+.player .zone-label { fill: var(--muted); font-size: 14px; font-family: var(--font-body); }
+.player .person { transition: transform .6s ease; }
+.player .person .body { fill: var(--fg); opacity: .82; }
+.player .keyg { stroke: var(--key); stroke-width: 3; fill: none; stroke-linecap: round; opacity: 0; transition: opacity .3s; }
+.player .keyg.on { opacity: 1; }
+.player .ring { fill: none; stroke: var(--key); stroke-width: 2.5; opacity: 0; transition: opacity .3s; }
+.player .ring.on { opacity: 1; }
+.cap { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; min-height: 1.7em; }
+.cap .time { font-family: var(--font-mono); font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cap .act { font-size: 15.5px; font-weight: 500; }
+.cap .act.q { color: var(--accent); }
+.prog { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+.prog span { height: 6px; border-radius: 3px; background: var(--line); position: relative; transition: background-color .3s; }
+.prog span.done { background: var(--muted); }
+.prog span.cur { background: var(--accent); }
+.prog span.ev::after { content: ""; position: absolute; left: 50%; top: -9px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--key); }
+
+/* Stages */
+.stage {
+  position: relative; width: 100%;
+  aspect-ratio: 1.8 / 1;
+  background: var(--stage);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: clamp(9.5px, 2.9cqw, 12.5px);
+  line-height: 1.4;
+}
+.stage.wide { aspect-ratio: 2.6 / 1; font-size: clamp(9.5px, 1.6cqw, 13px); }
+.stage > * { position: absolute; }
+.row-label { color: var(--muted); letter-spacing: 0.04em; font-size: 0.92em; white-space: nowrap; }
+
+.tile {
+  width: 6.6%; aspect-ratio: 4 / 3; border-radius: 3px;
+  border: 1px dashed var(--line);
+  transition: left .6s ease, top .6s ease, opacity .45s ease, transform .45s ease, box-shadow .3s ease, filter .3s ease;
+}
+.tile:not(.arrived):not(.m) { background-color: transparent; background-image: none; }
+.tile.arrived, .tile.m { border-color: transparent; }
+.tile.ev::after { content: ""; position: absolute; width: 28%; aspect-ratio: 1; border-radius: 50%; background: var(--key); top: 8%; right: 8%; opacity: 0; transition: opacity .3s; }
+.tile.ev.arrived::after, .tile.ev.m::after { opacity: 1; }
+.tile.m { opacity: 0; }
+.tile.m.shown { opacity: 1; }
+.tile.mixed { filter: saturate(0.25) brightness(1.1); }
+.tile.gone { opacity: .2 !important; transform: scale(.78); }
+.tile.faded { opacity: .32 !important; }
+.tile.dim { opacity: .28 !important; }
+.tile.absorbed { opacity: 0 !important; transform: scale(.3); }
+.tile.pulled { transform: translateY(-75%); }
+.tile.hit { box-shadow: 0 0 0 2px var(--accent); }
+.tile.miss { box-shadow: 0 0 0 2px var(--bad); opacity: .95 !important; transform: none; }
+.tile.rewatch { opacity: 1 !important; box-shadow: 0 0 0 2px var(--accent); }
+
+.q {
+  right: 3%; top: 44%;
+  padding: .1em .75em; border-radius: 999px;
+  background: var(--fg); color: var(--bg); white-space: nowrap;
+  opacity: 0; transform: translateY(-25%);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.q.on { opacity: 1; transform: none; }
+.res {
+  right: 3%; bottom: 4%;
+  padding: .25em .8em; border-radius: 6px; font-weight: 500; white-space: nowrap;
+  opacity: 0; transform: translateY(20%);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.res.on { opacity: 1; transform: none; }
+.res.good { background: var(--good-soft); color: var(--good); }
+.res.warn { background: var(--warn-soft); color: var(--warn); }
+.res.bad { background: var(--bad-soft); color: var(--bad); }
+
+.budget { border: 1px dashed var(--muted); border-radius: 6px; }
+.budget-label, .token-label { color: var(--muted); font-size: .9em; white-space: nowrap; }
+.badge { width: 6.6%; text-align: center; font-family: var(--font-mono); font-size: .85em; color: var(--muted); }
+.token {
+  width: 6%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, var(--accent-soft), var(--accent));
+  transition: transform .45s ease, box-shadow .3s ease;
+}
+.token.glow { box-shadow: 0 0 0 3px var(--accent-soft), 0 0 14px var(--accent); }
+.note {
+  width: 45%; padding: .2em .55em; border-radius: 4px;
+  background: var(--chip); color: var(--fg);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; transform: translateY(25%);
+  transition: opacity .35s ease, transform .35s ease, background-color .3s, color .3s, box-shadow .3s;
+}
+.note.on { opacity: 1; transform: none; }
+.note.hit { background: var(--accent-soft); color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.win { border: 1.5px solid var(--accent); border-radius: 5px; transition: left .5s ease, width .5s ease; }
+.win-label { color: var(--accent); font-size: .88em; white-space: nowrap; transition: left .5s ease; }
+.path {
+  padding: .2em .8em; border-radius: 999px; white-space: nowrap;
+  border: 1px solid var(--line); color: var(--muted);
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+.path.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.lane { border: 1px dashed var(--line); border-radius: 6px; transition: background-color .3s, border-color .3s; }
+.lane.on { border: 1.5px solid var(--accent); background: var(--accent-soft); }
+.lane-label { color: var(--muted); font-size: .9em; white-space: nowrap; }
+.lane-label.on { color: var(--accent); font-weight: 500; }
+
+/* KV explainer */
+.stage.kv { aspect-ratio: 2.5 / 1; font-size: clamp(9.5px, 1.5cqw, 13px); }
+.kv .col-label { color: var(--muted); font-size: .92em; }
+.kv .col-label b { color: var(--fg); font-weight: 500; }
+.kv .big-frame { width: 14%; aspect-ratio: 4 / 3; border-radius: 6px; transition: background-color .3s; }
+.kv .big-frame::before {
+  content: ""; position: absolute; inset: 0; border-radius: 6px;
+  background-image: linear-gradient(to right, rgba(255,255,255,.55) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.55) 1px, transparent 1px);
+  background-size: 25% 25%;
+}
+.kv .big-frame.ev::after { content: ""; position: absolute; width: 14%; aspect-ratio: 1; border-radius: 50%; background: var(--key); top: 8%; right: 8%; }
+.kv .tok { width: 2.6%; aspect-ratio: 1; border-radius: 2px; background-image: none !important; }
+.kv .arrow { color: var(--muted); font-size: 1.3em; }
+.kv .layer {
+  width: 16%; height: 9%;
+  border: 1px solid var(--line); border-radius: 5px;
+  background: var(--surface); color: var(--muted);
+  display: flex; align-items: center; padding-left: .7em; font-size: .9em; white-space: nowrap;
+}
+.kv .blk {
+  width: 2.3%; height: 7%;
+  border-radius: 2px;
+  opacity: 0; transform: scale(.3);
+  transition: opacity .35s ease, transform .35s ease, box-shadow .3s, filter .3s;
+}
+.kv .blk.shown { opacity: 1; transform: none; }
+.kv .blk.hit { box-shadow: 0 0 0 2px var(--accent); }
+.kv .blk.hit2 { box-shadow: 0 0 0 1.5px var(--muted); }
+.kv .blk.dim { filter: saturate(.3) opacity(.45); }
+.kv .kvlegend { color: var(--muted); font-size: .88em; white-space: nowrap; display: flex; gap: 1.2em; }
+.kv .kvlegend i { display: inline-block; width: .9em; height: .9em; border-radius: 2px; vertical-align: -0.1em; margin-right: .35em; }
+.kv .size-big { font-family: var(--font-display); font-weight: 600; font-size: 2em; line-height: 1.1; color: var(--fg); font-variant-numeric: tabular-nums; }
+.kv .size-sub { color: var(--muted); font-size: .9em; }
+.kv .attn { color: var(--accent); font-size: .95em; opacity: 0; transition: opacity .35s; max-width: 50%; }
+.kv .attn.on { opacity: 1; }
+
+.pa { animation: popA .5s ease both; }
+.pb { animation: popB .5s ease both; }
+@keyframes popA { from { transform: scale(.4); opacity: .2; } to { transform: none; opacity: 1; } }
+@keyframes popB { from { transform: scale(.4); opacity: .2; } to { transform: none; opacity: 1; } }
+.la { animation: flashA .9s ease both; }
+.lb { animation: flashB .9s ease both; }
+@keyframes flashA { 0%, 100% { background: var(--surface); } 40% { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); } }
+@keyframes flashB { 0%, 100% { background: var(--surface); } 40% { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); } }
+
+.instant, .instant * { transition: none !important; }
+
+.foot { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; max-width: 92ch; }
+
+@media (max-width: 720px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .stage.wide { aspect-ratio: 2 / 1; font-size: clamp(9.5px, 2.6cqw, 12.5px); }
+  .stage.kv { aspect-ratio: 1.7 / 1; font-size: clamp(9px, 2.5cqw, 12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile, .q, .res, .note, .token, .win, .win-label, .path, .lane, .blk, .person, .keyg, .ring { transition: none !important; }
+  .pa, .pb, .la, .lb { animation: none !important; }
+}
+
+/* Slide mode: one [data-slide] at a time, sized to fit the screen */
+.toggle + .toggle { margin-left: 0; }
+.deck-nav { display: none; }
+body.present { overflow: hidden; }
+body.present .wrap { visibility: hidden; }
+body.present [data-slide].cur {
+  visibility: visible;
+  position: fixed; left: 50%; top: 47%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  width: min(94vw, calc((88vh - var(--txt, 250px)) * var(--ar, 1.8) + 40px));
+  max-height: 88vh; overflow: auto;
+  font-size: 19px;
+}
+body.present .panel.cur { padding: 24px 28px; gap: 16px; }
+body.present .cur h2 { font-size: 32px; }
+body.present .cur h3 { font-size: 30px; }
+body.present .cur .how { font-size: 20px; max-width: none; }
+body.present .cur .who, body.present .cur .next { font-size: 16px; max-width: none; }
+body.present .cur .eyebrow { font-size: 14px; }
+body.present .cur .cap .act { font-size: 22px; }
+body.present .cur .cap .time { font-size: 18px; }
+body.present .cur .stage { font-size: 2.6cqw; }
+body.present .cur .stage.wide { font-size: 1.45cqw; }
+body.present .cur .stage.kv { font-size: 1.4cqw; }
+body.present header.cur { width: min(90vw, 1100px); gap: 24px; overflow: visible; }
+body.present header.cur h1 { font-size: clamp(36px, 4.6vw, 64px); }
+body.present header.cur .lead { font-size: 21px; max-width: 46ch; }
+body.present header.cur .legend { font-size: 16px; }
+body.present .deck-nav {
+  display: flex; align-items: center; gap: 6px;
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 8px; font-size: 13px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.deck-nav button {
+  font: inherit; border: 0; background: transparent; color: var(--fg);
+  padding: 4px 12px; border-radius: 999px; cursor: pointer;
+}
+.deck-nav button:hover { background: var(--chip); }
+.deck-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.deck-nav #pg { min-width: 4.5em; text-align: center; }
+</style>
+
+<div class="wrap">
+  <header data-slide>
+    <span class="eyebrow">vlm_agentic_rl · 线 B 文献调研</span>
+    <h1>先看视频、后提问：记忆该怎么压缩</h1>
+    <p class="lead">模型边看视频边存记忆，看的时候不知道之后会问什么。下面先放一段示意视频，再看模型内部存的「KV 缓存」是什么，最后用同一段视频演示六种已有做法和我们想尝试的一种。</p>
+    <div class="legend">
+      <span><i class="sw s0"></i><i class="sw s1"></i><i class="sw s2"></i><i class="sw s3"></i>门口 · 柜子 · 冰箱 · 沙发</span>
+      <span><i class="sw s1 key"></i>关键一帧：钥匙被放在柜子上</span>
+      <span><i class="qpill">Q</i>问题最后才到达</span>
+      <button class="toggle" id="toggle" type="button">暂停动画</button>
+      <button class="toggle" id="present" type="button">放映</button>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-video">
+    <div class="panel" data-slide style="--ar: 3.04; --txt: 330px">
+      <span class="eyebrow">场景</span>
+      <h2 id="h-video">一段示意视频：看完才问「钥匙放哪了？」</h2>
+      <p class="how">24 秒的居家视频，每 2 秒取一帧，共 12 帧。关键动作只发生在第 6 秒，之后人又回到柜子旁两次，画面很像。这类题对应第一人称数据集 QAEgo4D 里的「我把 X 放在哪了」。</p>
+      <div class="player" data-kind="player">
+        <svg viewBox="0 0 820 270" role="img" aria-labelledby="pl-title">
+          <title id="pl-title">示意视频：一个人进门，把钥匙放在柜子上，去冰箱拿饮料，坐到沙发上，之后又回到柜子旁</title>
+          <line x1="20" y1="222" x2="800" y2="222" class="floor"/>
+          <rect x="50" y="70" width="64" height="152" rx="3" class="furn"/>
+          <circle cx="101" cy="150" r="4" class="furn"/>
+          <rect x="220" y="160" width="122" height="62" rx="3" class="furn"/>
+          <path d="M220 191 H342 M270 175 H292 M270 206 H292" class="furn-line"/>
+          <rect x="505" y="52" width="84" height="170" rx="5" class="furn"/>
+          <path d="M505 112 H589 M522 70 V96 M522 128 V170" class="furn-line"/>
+          <rect x="652" y="148" width="124" height="44" rx="8" class="furn"/>
+          <rect x="636" y="178" width="156" height="44" rx="6" class="furn"/>
+          <g class="keyg">
+            <circle cx="290" cy="150" r="5.5"/>
+            <path d="M296 150 H314 M309 150 V156 M314 150 V155"/>
+          </g>
+          <circle cx="300" cy="150" r="17" class="ring"/>
+          <text x="82" y="250" text-anchor="middle" class="zone-label">门口</text>
+          <text x="281" y="250" text-anchor="middle" class="zone-label">柜子</text>
+          <text x="547" y="250" text-anchor="middle" class="zone-label">冰箱</text>
+          <text x="714" y="250" text-anchor="middle" class="zone-label">沙发</text>
+          <g class="person" style="transform: translate(150px, 222px)">
+            <circle cx="0" cy="-74" r="13" class="body"/>
+            <rect x="-11" y="-58" width="22" height="58" rx="10" class="body"/>
+          </g>
+        </svg>
+        <div class="cap"><span class="time">0:06</span><span class="act">把钥匙放在柜子上</span></div>
+        <div class="prog" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-kv">
+    <div class="panel" data-slide style="--ar: 2.5; --txt: 470px">
+      <span class="eyebrow">背景</span>
+      <h2 id="h-kv">KV 缓存是从哪来的</h2>
+      <p class="how">每一帧先被视觉编码器切成小块，压成 196 个视觉 token。这些 token 进入语言模型后，模型的每一层都会为每个 token 算出一对向量：<b>Key</b> 像目录里的标签，用来被查找；<b>Value</b> 是标签下的内容。把它们存下来就是 KV 缓存，后面的内容和问题可以直接查它，不必把整段视频重算一遍。</p>
+      <div class="stage kv" data-kind="kv" role="img" aria-label="动画：一帧画面被切成 token，经过语言模型各层，每层存下一对 Key 和 Value；问题到达时用 Query 和所有 Key 比相似度"></div>
+      <p class="next">问题到达时，问题的 Query 会和缓存里所有 Key 比相似度，再按相似度把对应的 Value 读出来，这就是注意力。缓存随视频长度线性增长：按 LLaVA-OV-7B 的配置（28 层、4 个 KV 头、每头 128 维、bf16），每个 token 占 56 KB，每帧约 11 MB，每 2 秒一帧时一小时约 20 GB。所以下面「固定预算，相似的合并」和「全部存下，问题来了再找」两类做法，都是在这份缓存上做文章。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-ways">
+    <span class="eyebrow">六种已有做法</span>
+    <h2 id="h-ways">同一段视频，六种存法</h2>
+    <div class="grid">
+      <article class="panel" data-slide style="--ar: 1.8; --txt: 250px">
+        <h3>删掉重复的帧</h3>
+        <p class="how">和上一帧太像就不存。规则简单，存储省。</p>
+        <div class="stage" data-kind="drop" role="img" aria-label="动画：与上一帧相似的画面被丢弃，关键帧因为看起来和上一帧很像而被删掉"></div>
+        <p class="who">代表：TimeChat-Online、AdaCodec</p>
+      </article>
+
+      <article class="panel" data-slide style="--ar: 1.8; --txt: 250px">
+        <h3>固定预算，相似的合并</h3>
+        <p class="how">记忆格子数固定，满了就把最像的两格合成一格。</p>
+        <div class="stage" data-kind="merge" role="img" aria-label="动画：记忆只有五格，新画面进来时最相似的格子被合并，关键帧被合进相似画面"></div>
+        <p class="who">代表：StreamMem、InfiniPot-V、DeltaS、MovieChat、MA-LMM</p>
+      </article>
+
+      <article class="panel" data-slide style="--ar: 1.8; --txt: 250px">
+        <h3>全部存下，问题来了再找</h3>
+        <p class="how">什么都不删；问题来了，按问题找出最相关的几段。</p>
+        <div class="stage" data-kind="retrieve" role="img" aria-label="动画：所有画面都存下，问题到达后取回三段，其中一段是证据，另两段是长得像的干扰"></div>
+        <p class="who">代表：ReKV、LiveVLM、ReMem、ShallowStream</p>
+      </article>
+
+      <article class="panel" data-slide style="--ar: 1.8; --txt: 250px">
+        <h3>压成少量可学习向量</h3>
+        <p class="how">把整段视频压进几个隐向量或一小块权重，靠训练学会留什么。</p>
+        <div class="stage" data-kind="latent" role="img" aria-label="动画：画面依次被吸收进三个记忆向量"></div>
+        <p class="who">代表：SelectStream、LatentStream、MaLoW</p>
+      </article>
+
+      <article class="panel" data-slide style="--ar: 1.8; --txt: 250px">
+        <h3>写文字笔记，必要时回看</h3>
+        <p class="how">边看边记带时间的笔记；问题来了先查笔记，再回到原视频确认。</p>
+        <div class="stage" data-kind="notes" role="img" aria-label="动画：边看边写笔记，问题到达后定位到放钥匙那条笔记，再回看原视频那一帧"></div>
+        <p class="who">代表：WTI、VideoEvolve、VideoAgent</p>
+      </article>
+
+      <article class="panel" data-slide style="--ar: 1.8; --txt: 250px">
+        <h3>先判断要不要翻历史</h3>
+        <p class="how">平时只看最近几秒；判断这道题需要过去的证据时，才去检索历史。</p>
+        <div class="stage" data-kind="gate" role="img" aria-label="动画：平时只保留最近几秒，问题到达后判断是只看最近还是去翻历史，两种问题交替演示"></div>
+        <p class="who">代表：FlashBack、WeaveTime；基线 SimpleStream（只看最近几帧）</p>
+      </article>
+    </div>
+  </section>
+
+  <article class="panel ours" data-slide style="--ar: 2.6; --txt: 300px">
+    <span class="eyebrow">我们想尝试的</span>
+    <h3>按证据类型分配记忆</h3>
+    <p class="how">写入时不知道会问什么，就同时用 4 类问题给画面打分，每类各留一份预算。</p>
+    <div class="stage wide" data-kind="probes" role="img" aria-label="动画：四类问题各自挑选画面放进自己的预算格，问题到达后由「东西在哪」那一类给出证据"></div>
+    <p class="next">第一步只做推理：比较「用真实问题」和「用通用提示」来指导压缩，在每类证据上各差多少。如果各类差距都很小，就不再做下去。</p>
+  </article>
+
+  <p class="foot">示意视频和动画结果都是为说明而设计的，不是真实数据。「检索时带回长得像的干扰」与我们在 QAEgo4D 上的实验观察一致，其余几种代价是推测。KV 大小按本地 LLaVA-OV-7B 的配置文件计算。逐方法细节见 SURVEY.md。</p>
+</div>
+
+<nav class="deck-nav" aria-label="放映控制">
+  <button id="prev" type="button" aria-label="上一页">‹</button>
+  <span id="pg">1 / 10</span>
+  <button id="next" type="button" aria-label="下一页">›</button>
+  <button id="exit" type="button">退出放映</button>
+</nav>
+
+<script>
+(function () {
+  var S = [0, 0, 1, 1, 2, 2, 3, 3, 1, 1, 0, 2];
+  var ACTS = ['进门', '站在门口', '走到柜子旁', '把钥匙放在柜子上', '打开冰箱', '拿出饮料', '坐到沙发上', '看手机', '回到柜子旁', '整理抽屉', '走到门口', '回到厨房'];
+  var E = 3, N = 12, LAST = 17, STEP_MS = 700;
+  var ROW_V = 14, ROW_M = 62;
+  function fx(i) { return 3 + i * 7.9; }
+  function tstr(i) { var sec = i * 2; return '0:' + (sec < 10 ? '0' : '') + sec; }
+  function mk(parent, cls, text) {
+    var d = document.createElement('div');
+    d.className = cls;
+    if (text != null) d.textContent = text;
+    parent.appendChild(d);
+    return d;
+  }
+  function pos(d, l, t) { d.style.left = l + '%'; d.style.top = t + '%'; }
+  function tile(stage, i, mem, rowV) {
+    var t = mk(stage, 'tile ' + (mem ? 'm ' : '') + 's' + S[i] + (i === E ? ' ev' : ''));
+    pos(t, fx(i), rowV);
+    return t;
+  }
+  function base(stage, o) {
+    o = o || {};
+    var rowV = o.rowV || ROW_V;
+    var c = { stage: stage, frames: [], rowV: rowV };
+    var lv = mk(stage, 'row-label', '视频'); pos(lv, 3, 2);
+    if (o.memLabel) { var lm = mk(stage, 'row-label', o.memLabel); pos(lm, 3, o.memLabelTop || 47); }
+    for (var i = 0; i < N; i++) c.frames.push(tile(stage, i, false, rowV));
+    c.q = mk(stage, 'q');
+    c.q.style.top = (o.qTop || 44) + '%';
+    c.res = mk(stage, 'res');
+    return c;
+  }
+  function frameBase(c, s) { c.frames.forEach(function (f, i) { f.classList.toggle('arrived', s >= i); }); }
+  function place(c, el, shown, x, y, i) {
+    if (shown) pos(el, x, y); else pos(el, fx(i), c.rowV);
+    el.classList.toggle('shown', shown);
+  }
+  function setQ(c, s, text) { c.q.textContent = 'Q · ' + text; c.q.classList.toggle('on', s >= 12); }
+  function setRes(c, on, kind, text) { c.res.className = 'res ' + kind + (on ? ' on' : ''); c.res.textContent = text; }
+  function pulse(el, s, a, b) { el.classList.remove(a, b); if (s >= 0) el.classList.add(s % 2 ? a : b); }
+
+  var PANELS = {
+    player: {
+      build: function (root) {
+        var c = { root: root };
+        c.person = root.querySelector('.person');
+        c.key = root.querySelector('.keyg');
+        c.ring = root.querySelector('.ring');
+        c.time = root.querySelector('.cap .time');
+        c.act = root.querySelector('.cap .act');
+        var prog = root.querySelector('.prog');
+        c.segs = [];
+        for (var i = 0; i < N; i++) { var sp = document.createElement('span'); if (i === E) sp.className = 'ev'; prog.appendChild(sp); c.segs.push(sp); }
+        c.zone = [[150, 222], [372, 222], [472, 222], [714, 196]];
+        return c;
+      },
+      render: function (c, s) {
+        var idx = Math.max(-1, Math.min(s, N - 1));
+        var p = idx < 0 ? [40, 222] : c.zone[S[idx]];
+        c.person.style.transform = 'translate(' + p[0] + 'px, ' + p[1] + 'px)';
+        c.key.classList.toggle('on', s >= 3);
+        c.ring.classList.toggle('on', s === 3 || s >= 13);
+        c.act.classList.toggle('q', s >= 12);
+        if (s < 0) { c.time.textContent = '0:00'; c.act.textContent = '开始播放'; }
+        else if (s <= 11) { c.time.textContent = tstr(s); c.act.textContent = ACTS[s]; }
+        else if (s === 12) { c.time.textContent = '看完后'; c.act.textContent = '问题到达：钥匙放哪了？'; }
+        else { c.time.textContent = '答案'; c.act.textContent = '0:06 那一帧：钥匙在柜子上'; }
+        c.segs.forEach(function (sp, i) {
+          sp.classList.toggle('done', i <= idx && i !== idx);
+          sp.classList.toggle('cur', i === idx && s <= 11);
+          if (s > 11) sp.classList.add('done');
+        });
+      }
+    },
+
+    kv: {
+      build: function (st) {
+        var c = { stage: st };
+        var labels = [['<b>① 一帧画面</b>', 3], ['<b>② 切块成 token</b>', 21], ['<b>③ 语言模型各层</b>', 42], ['<b>④ 每层存 K / V</b> = KV 缓存', 64]];
+        labels.forEach(function (l) { var d = mk(st, 'col-label'); d.innerHTML = l[0]; pos(d, l[1], 4); });
+        c.frame = mk(st, 'big-frame s0'); pos(c.frame, 3, 16);
+        c.frameT = mk(st, 'col-label', '0:00'); pos(c.frameT, 3, 52);
+        var a1 = mk(st, 'arrow', '→'); pos(a1, 17.6, 26);
+        c.toks = [];
+        for (var r = 0; r < 4; r++) for (var q = 0; q < 4; q++) {
+          var t = mk(st, 'tok s0'); pos(t, 21 + q * 3.4, 16 + r * 8.2);
+          t.style.animationDelay = ((r * 4 + q) * 0.025) + 's';
+          c.toks.push(t);
+        }
+        var tl = mk(st, 'col-label', '196 个 token（示意 16 个）'); pos(tl, 21, 52);
+        var a2 = mk(st, 'arrow', '→'); pos(a2, 37.3, 26);
+        c.layers = ['第 1 层', '第 2 层', '… 第 28 层'].map(function (name, k) {
+          var d = mk(st, 'layer', name); pos(d, 42, 16 + k * 12);
+          d.style.animationDelay = (k * 0.15) + 's';
+          return d;
+        });
+        var a3 = mk(st, 'arrow', '→'); pos(a3, 59.6, 26);
+        c.blocks = [];
+        for (var k = 0; k < 3; k++) {
+          var row = [];
+          for (var j = 0; j < N; j++) {
+            var b = mk(st, 'blk');
+            b.style.background = 'linear-gradient(90deg, var(--accent) 0 45%, var(--s' + S[j] + ') 45% 100%)';
+            pos(b, 64 + j * 2.75, 17 + k * 12);
+            row.push(b);
+          }
+          c.blocks.push(row);
+        }
+        var lg = mk(st, 'kvlegend');
+        lg.innerHTML = '<span><i style="background:var(--accent)"></i>Key：用来被查找</span><span><i style="background:var(--s1)"></i>Value：画面内容</span>';
+        pos(lg, 64, 52);
+        c.sizeBig = mk(st, 'size-big', '0 MB'); pos(c.sizeBig, 3, 64);
+        c.sizeSub = mk(st, 'size-sub', ''); pos(c.sizeSub, 3, 80);
+        c.q = mk(st, 'q'); c.q.style.top = '64%'; c.q.style.right = 'auto'; c.q.style.left = '64%';
+        c.attn = mk(st, 'attn', '问题的 Query 和每个 Key 比相似度，相似度高的 Value 被读出来'); pos(c.attn, 42, 78);
+        return c;
+      },
+      render: function (c, s) {
+        var idx = Math.max(0, Math.min(s, N - 1));
+        var sc = 's' + S[idx];
+        c.frame.className = 'big-frame ' + sc + (idx === E && s >= 0 && s <= 11 ? ' ev' : '');
+        c.frameT.textContent = s < 0 ? '0:00' : (s <= 11 ? tstr(idx) : '看完');
+        c.toks.forEach(function (t) {
+          t.className = 'tok ' + sc;
+          if (s >= 0 && s <= 11) pulse(t, s, 'pa', 'pb');
+        });
+        c.layers.forEach(function (d) {
+          d.classList.remove('la', 'lb');
+          if (s >= 0 && s <= 11) d.classList.add(s % 2 ? 'la' : 'lb');
+        });
+        var n = s < 0 ? 0 : Math.min(s + 1, N);
+        c.blocks.forEach(function (row) {
+          row.forEach(function (b, j) {
+            b.classList.toggle('shown', j < n);
+            b.classList.toggle('hit', s >= 13 && j === E);
+            b.classList.toggle('hit2', s >= 13 && (j === 8 || j === 9));
+            b.classList.toggle('dim', s >= 13 && j !== E && j !== 8 && j !== 9);
+          });
+        });
+        var mb = n * 11.2;
+        c.sizeBig.textContent = (mb < 100 ? Math.round(mb) : Math.round(mb)) + ' MB';
+        c.sizeSub.textContent = '已存 ' + n + ' 帧 × 196 token × 28 层；一小时约 20 GB';
+        c.q.textContent = 'Q · 钥匙放哪了？';
+        c.q.classList.toggle('on', s >= 12);
+        c.attn.classList.toggle('on', s >= 13);
+      }
+    },
+
+    drop: {
+      build: function (st) {
+        var c = base(st, { memLabel: '记忆' });
+        c.keep = S.map(function (v, i) { return i === 0 || v !== S[i - 1]; });
+        c.mem = []; var k = 0;
+        S.forEach(function (v, i) { if (c.keep[i]) c.mem.push({ i: i, k: k++, el: tile(st, i, true, ROW_V) }); });
+        return c;
+      },
+      render: function (c, s) {
+        frameBase(c, s);
+        c.frames.forEach(function (f, i) {
+          f.classList.toggle('gone', s >= i && !c.keep[i]);
+          f.classList.toggle('miss', i === E && s >= 13);
+        });
+        c.mem.forEach(function (m) { place(c, m.el, s >= m.i, fx(m.k), ROW_M, m.i); });
+        setQ(c, s, '钥匙放哪了？');
+        setRes(c, s >= 13, 'bad', '✗ 关键帧像上一帧，被删掉了');
+      }
+    },
+
+    merge: {
+      build: function (st) {
+        var c = base(st, { memLabel: '记忆' });
+        var b = mk(st, 'budget'); b.style.left = '2%'; b.style.top = (ROW_M - 3) + '%'; b.style.width = (fx(4) + 7.6 - 2) + '%'; b.style.height = '19%';
+        var bl = mk(st, 'budget-label', '预算固定 5 格'); pos(bl, fx(4) + 9, ROW_M + 2);
+        c.mem = S.map(function (v, i) { return tile(st, i, true, ROW_V); });
+        c.badges = [0, 1, 2, 3, 4].map(function (k) { var d = mk(st, 'badge'); pos(d, fx(k), ROW_M + 10.5); return d; });
+        return c;
+      },
+      slots: function (s) {
+        function scene(sl) { var v = S[sl[0]]; for (var j = 1; j < sl.length; j++) if (S[sl[j]] !== v) return null; return v; }
+        var slots = [];
+        for (var i = 0; i <= Math.min(s, N - 1); i++) {
+          slots.push([i]);
+          if (slots.length > 5) {
+            var j = -1;
+            for (var k = 0; k < slots.length - 1; k++) {
+              var a = scene(slots[k]);
+              if (a !== null && a === scene(slots[k + 1])) { j = k; break; }
+            }
+            if (j < 0) j = 0;
+            slots.splice(j, 2, slots[j].concat(slots[j + 1]));
+          }
+        }
+        return { slots: slots, scene: scene };
+      },
+      render: function (c, s) {
+        frameBase(c, s);
+        var r = PANELS.merge.slots(s), where = {};
+        r.slots.forEach(function (sl, k) {
+          var mixed = r.scene(sl) === null;
+          sl.forEach(function (i, m) { where[i] = { k: k, m: m, mixed: mixed }; });
+        });
+        var ek = where[E] ? where[E].k : -1;
+        c.mem.forEach(function (t, i) {
+          var w = where[i], shown = s >= i && !!w;
+          if (shown) {
+            var off = Math.min(w.m, 3);
+            pos(t, fx(w.k) + off * 0.8, ROW_M + off * 1.1);
+            t.style.zIndex = String(10 + w.m);
+          } else { pos(t, fx(i), ROW_V); }
+          t.classList.toggle('shown', shown);
+          t.classList.toggle('mixed', shown && w.mixed);
+          t.classList.toggle('hit', shown && s >= 13 && w.k === ek);
+        });
+        c.badges.forEach(function (b, k) {
+          var sl = r.slots[k];
+          b.textContent = sl && sl.length > 1 ? '×' + sl.length : '';
+        });
+        setQ(c, s, '钥匙放哪了？');
+        setRes(c, s >= 13, 'warn', '? 关键帧被合进相似画面，细节变糊');
+      }
+    },
+
+    retrieve: {
+      build: function (st) {
+        var c = base(st, { memLabel: '记忆：全部存下' });
+        c.mem = S.map(function (v, i) { return tile(st, i, true, ROW_V); });
+        c.pick = [3, 8, 9];
+        return c;
+      },
+      render: function (c, s) {
+        frameBase(c, s);
+        c.mem.forEach(function (t, i) {
+          place(c, t, s >= i, fx(i), ROW_M, i);
+          var picked = c.pick.indexOf(i) >= 0;
+          t.classList.toggle('pulled', s >= 13 && picked);
+          t.classList.toggle('hit', s >= 13 && picked);
+          t.classList.toggle('dim', s >= 13 && !picked);
+        });
+        setQ(c, s, '钥匙放哪了？');
+        setRes(c, s >= 14, 'warn', '△ 找回了证据，也带回了长得像的干扰');
+      }
+    },
+
+    latent: {
+      build: function (st) {
+        var c = base(st, { memLabel: '记忆' });
+        c.tx = [26, 42, 58];
+        c.tokens = c.tx.map(function (x) { var t = mk(st, 'token'); pos(t, x, ROW_M - 1); return t; });
+        var tl = mk(st, 'token-label', '压成 3 个记忆向量'); pos(tl, 26, ROW_M + 12);
+        c.mem = S.map(function (v, i) { return tile(st, i, true, ROW_V); });
+        return c;
+      },
+      render: function (c, s) {
+        frameBase(c, s);
+        var count = [0, 0, 0];
+        c.mem.forEach(function (t, i) {
+          var k = Math.floor(i / 4), shown = s >= i;
+          if (shown) pos(t, c.tx[k] - 0.3, ROW_M); else pos(t, fx(i), ROW_V);
+          t.classList.toggle('shown', shown);
+          var gone = s >= i + 1;
+          t.classList.toggle('absorbed', gone);
+          if (gone) count[k]++;
+        });
+        c.tokens.forEach(function (tk, k) {
+          tk.style.transform = 'scale(' + (1 + 0.07 * count[k]).toFixed(2) + ')';
+          tk.classList.toggle('glow', s >= 13);
+        });
+        setQ(c, s, '钥匙放哪了？');
+        setRes(c, s >= 13, 'warn', '? 能留住多少细节，取决于怎么训练');
+      }
+    },
+
+    notes: {
+      build: function (st) {
+        var c = base(st, { memLabel: '记忆：带时间的笔记' });
+        var spots = [[3, 56], [50, 56], [3, 69], [50, 69]];
+        c.notes = [
+          { at: 0, t: '0:00 进门' },
+          { at: 3, t: '0:06 把钥匙放在柜子上', ev: true },
+          { at: 4, t: '0:08 打开冰箱' },
+          { at: 6, t: '0:12 坐到沙发上' }
+        ].map(function (n, j) { n.el = mk(st, 'note', n.t); pos(n.el, spots[j][0], spots[j][1]); return n; });
+        return c;
+      },
+      render: function (c, s) {
+        frameBase(c, s);
+        c.frames.forEach(function (f, i) {
+          var rew = i === E && s >= 14;
+          f.classList.toggle('faded', s > i && !rew);
+          f.classList.toggle('rewatch', rew);
+        });
+        c.notes.forEach(function (n) {
+          n.el.classList.toggle('on', s >= n.at);
+          n.el.classList.toggle('hit', !!n.ev && s >= 13);
+        });
+        setQ(c, s, '钥匙放哪了？');
+        setRes(c, s >= 14, 'good', '✓ 查笔记定位，再回看原视频确认');
+      }
+    },
+
+    gate: {
+      build: function (st) {
+        var c = base(st, { memLabel: '问题来了，先判断' });
+        c.win = mk(st, 'win'); c.win.style.top = (ROW_V - 2.5) + '%'; c.win.style.height = '14%';
+        c.winLabel = mk(st, 'win-label', '最近几秒'); c.winLabel.style.top = (ROW_V + 12.5) + '%';
+        c.p0 = mk(st, 'path', '只看最近几秒'); pos(c.p0, 3, ROW_M);
+        c.p1 = mk(st, 'path', '去翻历史'); pos(c.p1, 34, ROW_M);
+        return c;
+      },
+      render: function (c, s, cycle) {
+        frameBase(c, s);
+        var past = cycle % 2 === 0;
+        var sp = Math.max(0, Math.min(s, N - 1)), first = Math.max(0, sp - 2);
+        c.win.style.left = (fx(first) - 0.8) + '%';
+        c.win.style.width = ((sp - first) * 7.9 + 6.6 + 1.6) + '%';
+        c.win.style.opacity = s >= 0 ? '1' : '0';
+        c.winLabel.style.left = (fx(first) - 0.5) + '%';
+        c.winLabel.style.opacity = s >= 0 ? '1' : '0';
+        c.frames.forEach(function (f, i) {
+          var hit = i === E && s >= 13 && past;
+          f.classList.toggle('faded', s >= i && i < first && !hit);
+          f.classList.toggle('hit', hit);
+        });
+        c.p0.classList.toggle('on', s >= 13 && !past);
+        c.p1.classList.toggle('on', s >= 13 && past);
+        setQ(c, s, past ? '钥匙放哪了？' : '我手里现在拿着什么？');
+        setRes(c, s >= 14, 'good', past ? '✓ 需要过去的证据，才去翻历史' : '✓ 只看最近，不引入无关历史');
+      }
+    },
+
+    probes: {
+      build: function (st) {
+        var rowV = 12;
+        var c = base(st, { rowV: rowV, memLabel: '记忆按 4 类问题各分一份预算', memLabelTop: 33, qTop: 33 });
+        var defs = [
+          { name: '出现了什么', pick: [0, 4, 6] },
+          { name: '发生了几次', pick: [2, 8, 10] },
+          { name: '东西在哪', pick: [3, 7, 11] },
+          { name: '什么变了', pick: [3, 5, 9] }
+        ];
+        c.lanes = defs.map(function (d, L) {
+          var x0 = 2.5 + L * 24.4;
+          var box = mk(st, 'lane'); box.style.left = (x0 - 1) + '%'; box.style.top = '44%'; box.style.width = '23%'; box.style.height = '34%';
+          var lab = mk(st, 'lane-label', d.name); pos(lab, x0, 46);
+          var tiles = d.pick.map(function (i, j) { return { i: i, x: x0 + j * 7.3, el: tile(st, i, true, rowV) }; });
+          return { box: box, lab: lab, tiles: tiles };
+        });
+        return c;
+      },
+      render: function (c, s) {
+        frameBase(c, s);
+        c.lanes.forEach(function (ln, L) {
+          var on = L === 2 && s >= 13;
+          ln.box.classList.toggle('on', on);
+          ln.lab.classList.toggle('on', on);
+          ln.tiles.forEach(function (t) {
+            place(c, t.el, s >= t.i, t.x, 57, t.i);
+            t.el.classList.toggle('hit', on && t.i === E);
+          });
+        });
+        setQ(c, s, '钥匙放哪了？');
+        setRes(c, s >= 14, 'good', '✓「东西在哪」有专门的一份预算');
+      }
+    }
+  };
+
+  var items = [];
+  document.querySelectorAll('[data-kind]').forEach(function (root) {
+    var p = PANELS[root.dataset.kind];
+    if (p) items.push({ root: root, p: p, c: p.build(root) });
+  });
+
+  function renderAll(s, cycle) { items.forEach(function (x) { x.p.render(x.c, s, cycle); }); }
+  function instant(fn) {
+    items.forEach(function (x) { x.root.classList.add('instant'); });
+    fn();
+    void document.body.offsetWidth;
+    requestAnimationFrame(function () { items.forEach(function (x) { x.root.classList.remove('instant'); }); });
+  }
+
+  var step = 15, cycle = 0, timer = null;
+  instant(function () { renderAll(step, cycle); });
+
+  function tick() {
+    step++;
+    if (step > LAST) {
+      step = -1; cycle++;
+      instant(function () { renderAll(step, cycle); });
+      return;
+    }
+    renderAll(step, cycle);
+  }
+  var btn = document.getElementById('toggle');
+  function play() {
+    if (timer) return;
+    if (step >= 15) step = LAST;
+    timer = setInterval(tick, STEP_MS);
+    btn.textContent = '暂停动画';
+  }
+  function pause() {
+    clearInterval(timer); timer = null;
+    btn.textContent = '播放动画';
+  }
+  btn.addEventListener('click', function () { if (timer) pause(); else play(); });
+
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (reduce) btn.textContent = '播放动画';
+  else setTimeout(play, 1800);
+
+  function restart() {
+    if (timer) {
+      step = -1;
+      instant(function () { renderAll(step, cycle); });
+    } else {
+      step = 15;
+      instant(function () { renderAll(step, cycle); });
+    }
+  }
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('[data-slide]'));
+  var cur = 0, presenting = false;
+  var pg = document.getElementById('pg');
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (el, k) { el.classList.toggle('cur', k === cur); });
+    pg.textContent = (cur + 1) + ' / ' + slides.length;
+    restart();
+  }
+  function enter(fs) {
+    presenting = true;
+    document.body.classList.add('present');
+    show(cur);
+    if (fs && document.documentElement.requestFullscreen) {
+      try { var pr = document.documentElement.requestFullscreen(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+    }
+    try { if (location.hash !== '#present') location.hash = 'present'; } catch (e) {}
+  }
+  function exit() {
+    presenting = false;
+    document.body.classList.remove('present');
+    slides.forEach(function (el) { el.classList.remove('cur'); });
+    if (document.fullscreenElement && document.exitFullscreen) {
+      try { var pr = document.exitFullscreen(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+    }
+    try { if (location.hash === '#present') history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+  document.getElementById('present').addEventListener('click', function () { cur = 0; enter(true); });
+  document.getElementById('prev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(cur + 1); });
+  document.getElementById('exit').addEventListener('click', exit);
+  document.addEventListener('keydown', function (e) {
+    if (!presenting) return;
+    var k = e.key;
+    if (e.target && e.target.tagName === 'BUTTON' && (k === ' ' || k === 'Enter')) return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); show(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); show(cur - 1); }
+    else if (k === 'Escape') { exit(); }
+  });
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#present' && !presenting) enter(false);
+    else if (location.hash !== '#present' && presenting) exit();
+  });
+  if (location.hash === '#present') enter(false);
+})();
+</script>

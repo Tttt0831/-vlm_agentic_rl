@@ -1,0 +1,446 @@
+{
+  "results": {
+    "video_mmmu_reasoning_tool": {
+      " ": " ",
+      "alias": "video_mmmu_reasoning_tool"
+    },
+    "video_mmmu_adaptation_reasoning_tool": {
+      "alias": " - video_mmmu_adaptation_reasoning_tool",
+      "acc_score,none": 0.4666666666666667,
+      "acc_score_stderr,none": 0.1333333333333333,
+      "acc_score_stderr_clt,none": 0.1333333333333333,
+      "acc_score_stderr_clustered,none": "N/A",
+      "format_score,none": 0.6933333333333334,
+      "format_score_stderr,none": 0.07268108201271968,
+      "format_score_stderr_clt,none": 0.07268108201271967,
+      "format_score_stderr_clustered,none": "N/A"
+    },
+    "video_mmmu_comprehension_reasoning_tool": {
+      "alias": " - video_mmmu_comprehension_reasoning_tool",
+      "acc_score,none": 0.13333333333333333,
+      "acc_score_stderr,none": 0.09085135251589958,
+      "acc_score_stderr_clt,none": 0.09085135251589958,
+      "acc_score_stderr_clustered,none": "N/A",
+      "format_score,none": 0.5333333333333333,
+      "format_score_stderr,none": 0.10079052613579394,
+      "format_score_stderr_clt,none": 0.10079052613579394,
+      "format_score_stderr_clustered,none": "N/A"
+    },
+    "video_mmmu_perception_reasoning_tool": {
+      "alias": " - video_mmmu_perception_reasoning_tool",
+      "acc_score,none": 0.4666666666666667,
+      "acc_score_stderr,none": 0.13333333333333333,
+      "acc_score_stderr_clt,none": 0.1333333333333333,
+      "acc_score_stderr_clustered,none": "N/A",
+      "format_score,none": 0.64,
+      "format_score_stderr,none": 0.08552359741197582,
+      "format_score_stderr_clt,none": 0.08552359741197582,
+      "format_score_stderr_clustered,none": "N/A"
+    }
+  },
+  "group_subtasks": {
+    "video_mmmu_reasoning_tool": [
+      "video_mmmu_adaptation_reasoning_tool",
+      "video_mmmu_comprehension_reasoning_tool",
+      "video_mmmu_perception_reasoning_tool"
+    ]
+  },
+  "configs": {
+    "video_mmmu_adaptation_reasoning_tool": {
+      "task": "video_mmmu_adaptation_reasoning_tool",
+      "tag": "video_reasoning",
+      "dataset_path": "lmms-lab/VideoMMMU",
+      "dataset_name": "Adaptation",
+      "dataset_kwargs": {
+        "token": true
+      },
+      "test_split": "test",
+      "full_docs": false,
+      "process_results_use_image": false,
+      "doc_to_visual": "<function videommmu_doc_to_visual at 0x74d962590d60>",
+      "doc_to_text": "<function videommmu_doc_to_text_adaptation at 0x74d96257d3a0>",
+      "doc_to_target": "<function videommmu_doc_to_answer at 0x74d962592e80>",
+      "doc_to_messages": "<function videommmu_tool_doc_to_messages_adaptation at 0x74d96257f1a0>",
+      "stateful": false,
+      "process_results": "<function videommmu_process_results_adaptation at 0x74d96257c0e0>",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc_score",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "format_score",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "generate_until",
+      "generation_kwargs": {
+        "max_new_tokens": 49152,
+        "until": [
+          "\n\n"
+        ]
+      },
+      "repeats": 1,
+      "should_decontaminate": false,
+      "score_key": "score",
+      "lmms_eval_specific_kwargs": {
+        "default": {
+          "pre_prompt": "You should watch and learn the video content. Then apply what you learned to ",
+          "perception_and_comprehension_prompt": "\nPlease ignore the Quiz question in last frame of the video.",
+          "mcq_prompt": "answer the following multi-choice question. The image for this question is at the end of the video.\n",
+          "open_ended_prompt": "answer the following open-ended question. The image for this question is at the end of the video.\n"
+        },
+        "pre_prompt": "You should watch and learn the video content. Then apply what you learned to ",
+        "perception_and_comprehension_prompt": "\nPlease ignore the Quiz question in last frame of the video.",
+        "mcq_prompt": "answer the following multi-choice question. The image for this question is at the end of the video.\n",
+        "open_ended_prompt": "answer the following open-ended question. The image for this question is at the end of the video.\n"
+      },
+      "auto_strip_thinking": false
+    },
+    "video_mmmu_comprehension_reasoning_tool": {
+      "task": "video_mmmu_comprehension_reasoning_tool",
+      "tag": "video_reasoning",
+      "dataset_path": "lmms-lab/VideoMMMU",
+      "dataset_name": "Comprehension",
+      "dataset_kwargs": {
+        "token": true
+      },
+      "test_split": "test",
+      "full_docs": false,
+      "process_results_use_image": false,
+      "doc_to_visual": "<function videommmu_doc_to_visual at 0x74d962753e20>",
+      "doc_to_text": "<function videommmu_doc_to_text_perception_comprehension at 0x74d962713100>",
+      "doc_to_target": "<function videommmu_doc_to_answer at 0x74d962769f80>",
+      "doc_to_messages": "<function videommmu_tool_doc_to_messages_perception_comprehension at 0x74d962750b80>",
+      "stateful": false,
+      "process_results": "<function videommmu_process_results_perception_comprehension at 0x74d962752980>",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc_score",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "format_score",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "generate_until",
+      "generation_kwargs": {
+        "max_new_tokens": 49152,
+        "until": [
+          "\n\n"
+        ]
+      },
+      "repeats": 1,
+      "should_decontaminate": false,
+      "score_key": "score",
+      "lmms_eval_specific_kwargs": {
+        "default": {
+          "pre_prompt": "You should watch and learn the video content. Then apply what you learned to ",
+          "perception_and_comprehension_prompt": "\nPlease ignore the Quiz question in last frame of the video.",
+          "mcq_prompt": "answer the following multi-choice question. The image for this question is at the end of the video.\n",
+          "open_ended_prompt": "answer the following open-ended question. The image for this question is at the end of the video.\n"
+        },
+        "pre_prompt": "You should watch and learn the video content. Then apply what you learned to ",
+        "perception_and_comprehension_prompt": "\nPlease ignore the Quiz question in last frame of the video.",
+        "mcq_prompt": "answer the following multi-choice question. The image for this question is at the end of the video.\n",
+        "open_ended_prompt": "answer the following open-ended question. The image for this question is at the end of the video.\n"
+      },
+      "auto_strip_thinking": false
+    },
+    "video_mmmu_perception_reasoning_tool": {
+      "task": "video_mmmu_perception_reasoning_tool",
+      "tag": "video_reasoning",
+      "dataset_path": "lmms-lab/VideoMMMU",
+      "dataset_name": "Perception",
+      "dataset_kwargs": {
+        "token": true
+      },
+      "test_split": "test",
+      "full_docs": false,
+      "process_results_use_image": false,
+      "doc_to_visual": "<function videommmu_doc_to_visual at 0x74d963a86480>",
+      "doc_to_text": "<function videommmu_doc_to_text_perception_comprehension at 0x74d963a71bc0>",
+      "doc_to_target": "<function videommmu_doc_to_answer at 0x74d963aa4360>",
+      "doc_to_messages": "<function videommmu_tool_doc_to_messages_perception_comprehension at 0x74d963a736a0>",
+      "stateful": false,
+      "process_results": "<function videommmu_process_results_perception_comprehension at 0x74d963a85260>",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc_score",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "format_score",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "generate_until",
+      "generation_kwargs": {
+        "max_new_tokens": 49152,
+        "until": [
+          "\n\n"
+        ]
+      },
+      "repeats": 1,
+      "should_decontaminate": false,
+      "score_key": "score",
+      "lmms_eval_specific_kwargs": {
+        "default": {
+          "pre_prompt": "You should watch and learn the video content. Then apply what you learned to ",
+          "perception_and_comprehension_prompt": "\nPlease ignore the Quiz question in last frame of the video.",
+          "mcq_prompt": "answer the following multi-choice question. The image for this question is at the end of the video.\n",
+          "open_ended_prompt": "answer the following open-ended question. The image for this question is at the end of the video.\n"
+        },
+        "pre_prompt": "You should watch and learn the video content. Then apply what you learned to ",
+        "perception_and_comprehension_prompt": "\nPlease ignore the Quiz question in last frame of the video.",
+        "mcq_prompt": "answer the following multi-choice question. The image for this question is at the end of the video.\n",
+        "open_ended_prompt": "answer the following open-ended question. The image for this question is at the end of the video.\n"
+      },
+      "auto_strip_thinking": false
+    }
+  },
+  "versions": {
+    "video_mmmu_adaptation_reasoning_tool": "Yaml",
+    "video_mmmu_comprehension_reasoning_tool": "Yaml",
+    "video_mmmu_perception_reasoning_tool": "Yaml"
+  },
+  "n-shot": {
+    "video_mmmu_adaptation_reasoning_tool": 0,
+    "video_mmmu_comprehension_reasoning_tool": 0,
+    "video_mmmu_perception_reasoning_tool": 0
+  },
+  "higher_is_better": {
+    "video_mmmu_adaptation_reasoning_tool": {
+      "acc_score": true,
+      "format_score": true
+    },
+    "video_mmmu_comprehension_reasoning_tool": {
+      "acc_score": true,
+      "format_score": true
+    },
+    "video_mmmu_perception_reasoning_tool": {
+      "acc_score": true,
+      "format_score": true
+    },
+    "video_mmmu_reasoning_tool": {
+      "acc_score": true,
+      "format_score": true
+    }
+  },
+  "n-samples": {
+    "video_mmmu_adaptation_reasoning_tool": {
+      "original": 300,
+      "effective": 15
+    },
+    "video_mmmu_comprehension_reasoning_tool": {
+      "original": 300,
+      "effective": 15
+    },
+    "video_mmmu_perception_reasoning_tool": {
+      "original": 300,
+      "effective": 15
+    }
+  },
+  "config": {
+    "model": "async_openai",
+    "model_args": "model_version=longvt,mcp_server_path=/home/haiqian001/vlm_agentic_rl/dependence/longvt/mcp_server_env.py,fps=1,max_frames=768,max_pixels=50176,base_url=http://127.0.0.1:8231/v1,api_key=[REDACTED],num_cpus=1,timeout=12000,is_qwen3_vl=False",
+    "model_backend": "lmms_eval.models.chat.async_openai.AsyncOpenAIChat (chat)",
+    "batch_size": "1",
+    "batch_sizes": [],
+    "device": null,
+    "use_cache": "/projects/haiqian001/vlm_agentic_rl/dependence/longvt/repro/rl_memdiag_f768_lim15/response_cache",
+    "limit": 15.0,
+    "offset": 0,
+    "bootstrap_iters": 100000,
+    "process_docs_parallel": 4,
+    "gen_kwargs": "",
+    "random_seed": 0,
+    "numpy_seed": 1234,
+    "torch_seed": 1234,
+    "fewshot_seed": 1234,
+    "resolved_cli_args": {
+      "config": "",
+      "model": "async_openai",
+      "tasks": "video_mmmu_reasoning_tool",
+      "model_args": "model_version=longvt,mcp_server_path=/home/haiqian001/vlm_agentic_rl/dependence/longvt/mcp_server_env.py,fps=1,max_frames=768,max_pixels=50176,base_url=http://127.0.0.1:8231/v1,api_key=[REDACTED],num_cpus=1,timeout=12000,is_qwen3_vl=False",
+      "launcher_args": null,
+      "num_fewshot": null,
+      "batch_size": "1",
+      "max_batch_size": null,
+      "device": null,
+      "output_path": "/projects/haiqian001/vlm_agentic_rl/dependence/longvt/repro/rl_memdiag_f768_lim15",
+      "limit": 15.0,
+      "offset": 0,
+      "use_cache": "/projects/haiqian001/vlm_agentic_rl/dependence/longvt/repro/rl_memdiag_f768_lim15/response_cache",
+      "cache_requests": null,
+      "fail_on_error": false,
+      "check_integrity": false,
+      "write_out": false,
+      "log_samples": true,
+      "wandb_log_samples": false,
+      "swanlab_log_samples": false,
+      "log_samples_suffix": "rl_memdiag",
+      "system_instruction": null,
+      "apply_chat_template": false,
+      "fewshot_as_multiturn": false,
+      "show_config": false,
+      "include_path": "/projects/haiqian001/vlm_agentic_rl/code/LongVT/lmms_eval_tasks",
+      "gen_kwargs": "",
+      "reasoning_tags": "[[\"<think>\", \"</think>\"], [\"<analysis>\", \"</analysis>\"]]",
+      "verbosity": "INFO",
+      "wandb_args": "",
+      "swanlab_args": "",
+      "timezone": "Asia/Singapore",
+      "hf_hub_log_args": ",output_path=/projects/haiqian001/vlm_agentic_rl/dependence/longvt/repro/rl_memdiag_f768_lim15",
+      "predict_only": false,
+      "seed": [
+        0,
+        1234,
+        1234,
+        1234
+      ],
+      "trust_remote_code": false,
+      "process_with_media": false,
+      "process_docs_parallel": 4,
+      "agentic_trace_mode": "basic",
+      "force_simple": false,
+      "tui": false,
+      "repeats": 1,
+      "baseline": null,
+      "max_tokens": null,
+      "power_analysis": false,
+      "effect_size": 0.03,
+      "alpha": 0.05,
+      "power": 0.8,
+      "correlation": 0.5,
+      "std_a": null,
+      "std_b": null
+    }
+  },
+  "git_hash": "v0.6-357-g776c6162",
+  "git_branch": "main",
+  "lmms_eval_version": "main@v0.6-357",
+  "date": "20261123_163508",
+  "usage": {
+    "total": {
+      "input_tokens": 1612750,
+      "output_tokens": 15673,
+      "reasoning_tokens": 0,
+      "total_tokens": 1628423,
+      "n_api_calls": 43
+    },
+    "by_task": {
+      "video_mmmu_perception_reasoning_tool": {
+        "input_tokens": 552395,
+        "output_tokens": 5220,
+        "reasoning_tokens": 0,
+        "total_tokens": 557615,
+        "n_api_calls": 15
+      },
+      "video_mmmu_comprehension_reasoning_tool": {
+        "input_tokens": 441288,
+        "output_tokens": 4437,
+        "reasoning_tokens": 0,
+        "total_tokens": 445725,
+        "n_api_calls": 12
+      },
+      "video_mmmu_adaptation_reasoning_tool": {
+        "input_tokens": 619067,
+        "output_tokens": 6016,
+        "reasoning_tokens": 0,
+        "total_tokens": 625083,
+        "n_api_calls": 16
+      }
+    },
+    "by_source": {
+      "model": {
+        "input_tokens": 1612750,
+        "output_tokens": 15673,
+        "reasoning_tokens": 0,
+        "total_tokens": 1628423,
+        "n_api_calls": 43
+      }
+    },
+    "budget_exceeded": false,
+    "budget_total_tokens": null
+  },
+  "efficiency": {
+    "by_task": {
+      "video_mmmu_adaptation_reasoning_tool": {
+        "docs": 15.0,
+        "docs_with_token_counts": 15.0,
+        "total_input_tokens": 909934.0,
+        "total_output_tokens": 10092.0,
+        "total_tokens": 920026.0,
+        "total_correct_score": 7.0,
+        "avg_output_tokens_per_sample": 672.8,
+        "tokens_per_correct_answer": 1441.7142857142858
+      },
+      "video_mmmu_comprehension_reasoning_tool": {
+        "docs": 15.0,
+        "docs_with_token_counts": 15.0,
+        "total_input_tokens": 795980.0,
+        "total_output_tokens": 9864.0,
+        "total_tokens": 805844.0,
+        "total_correct_score": 2.0,
+        "avg_output_tokens_per_sample": 657.6,
+        "tokens_per_correct_answer": 4932.0
+      },
+      "video_mmmu_perception_reasoning_tool": {
+        "docs": 15.0,
+        "docs_with_token_counts": 15.0,
+        "total_input_tokens": 860998.0,
+        "total_output_tokens": 9490.0,
+        "total_tokens": 870488.0,
+        "total_correct_score": 7.0,
+        "avg_output_tokens_per_sample": 632.6666666666666,
+        "tokens_per_correct_answer": 1355.7142857142858
+      }
+    },
+    "overall": {
+      "docs": 45.0,
+      "docs_with_token_counts": 45.0,
+      "total_input_tokens": 2566912.0,
+      "total_output_tokens": 29446.0,
+      "total_tokens": 2596358.0,
+      "total_correct_score": 16.0,
+      "avg_output_tokens_per_sample": 654.3555555555556,
+      "tokens_per_correct_answer": 1840.375
+    }
+  },
+  "task_hashes": {
+    "video_mmmu_adaptation_reasoning_tool": "5f39009783e915466e2d58a724bdb50b8d8de122ea93b3af1b586eb65182f78f",
+    "video_mmmu_comprehension_reasoning_tool": "5f39009783e915466e2d58a724bdb50b8d8de122ea93b3af1b586eb65182f78f",
+    "video_mmmu_perception_reasoning_tool": "5f39009783e915466e2d58a724bdb50b8d8de122ea93b3af1b586eb65182f78f"
+  },
+  "model_source": "async_openai",
+  "model_name": "longvt",
+  "model_name_sanitized": "longvt",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": false,
+  "chat_template": null,
+  "chat_template_sha": null,
+  "start_time": 4586469.798379641,
+  "end_time": 4588742.432433678,
+  "total_evaluation_time_seconds": "2272.634054036811"
+}

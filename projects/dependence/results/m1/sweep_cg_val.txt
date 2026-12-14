@@ -1,0 +1,26 @@
+开发集：187 题 / 35 视频
+fixed4  max  q      top    N=16  anyhit  64.2%  recall  44.5%  帧数  63.9
+fixed4  max  q      top    N=32  anyhit  75.9%  recall  58.0%  帧数 127.8
+fixed4  max  q      top    N=48  anyhit  80.2%  recall  65.2%  帧数 191.7
+fixed4  max  q      mmr0.3 N=16  anyhit  64.7%  recall  39.5%  帧数  63.7
+fixed4  max  q      mmr0.3 N=32  anyhit  78.6%  recall  57.4%  帧数 127.6
+fixed4  max  q      mmr0.3 N=48  anyhit  84.5%  recall  64.9%  帧数 191.6
+fixed4  max  q      mmr0.6 N=16  anyhit  59.4%  recall  33.6%  帧数  63.5
+fixed4  max  q      mmr0.6 N=32  anyhit  78.1%  recall  51.2%  帧数 127.5
+fixed4  max  q      mmr0.6 N=48  anyhit  82.9%  recall  59.6%  帧数 191.4
+fixed4  max  qo     top    N=16  anyhit  67.9%  recall  49.0%  帧数  63.8
+fixed4  max  qo     top    N=32  anyhit  77.0%  recall  60.3%  帧数 127.8
+fixed4  max  qo     top    N=48  anyhit  84.5%  recall  69.2%  帧数 191.7
+fixed4  max  qo     mmr0.3 N=16  anyhit  67.4%  recall  42.6%  帧数  63.6
+fixed4  max  qo     mmr0.3 N=32  anyhit  81.8%  recall  60.0%  帧数 127.6
+fixed4  max  qo     mmr0.3 N=48  anyhit  86.1%  recall  66.0%  帧数 191.5
+fixed4  max  qo     mmr0.6 N=16  anyhit  62.0%  recall  35.2%  帧数  63.5
+fixed4  max  qo     mmr0.6 N=32  anyhit  78.6%  recall  52.2%  帧数 127.4
+fixed4  max  qo     mmr0.6 N=48  anyhit  84.5%  recall  62.2%  帧数 191.4
+fixed4  max  q+qo   top    N=16  anyhit  67.4%  recall  48.7%  帧数  63.8
+fixed4  max  q+qo   top    N=32  anyhit  79.1%  recall  60.9%  帧数 127.8
+fixed4  max  q+qo   top    N=48  anyhit  82.4%  recall  67.2%  帧数 191.8
+fixed4  max  q+qo   mmr0.3 N=16  anyhit  63.6%  recall  40.8%  帧数  63.7
+fixed4  max  q+qo   mmr0.3 N=32  anyhit  80.2%  recall  58.6%  帧数 127.6
+fixed4  max  q+qo   mmr0.3 N=48  anyhit  86.6%  recall  66.8%  帧数 191.6
+fixed4  max  q+qo   mmr0.6 N=16  anyhit  63.6%  recall  36.0%  帧数  63.5

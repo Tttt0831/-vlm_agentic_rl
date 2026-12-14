@@ -1,0 +1,8 @@
+qaego4d
+	Yes count: 283
+	All count: 500
+	Accuracy: 0.566
+All
+	Yes count: 283
+	All count: 500
+	Accuracy: 0.566

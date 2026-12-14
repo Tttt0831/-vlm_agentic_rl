@@ -1,0 +1,1487 @@
+[
+ {
+  "q": 0,
+  "video_id": "BV13W411Q7DF",
+  "sub": "Entity Perception",
+  "question": "On the yellow platform, what does the man in black throw to the person opposite?",
+  "answer": "camera",
+  "ev": [
+   173,
+   174,
+   175
+  ],
+  "hard": [
+   [
+    179,
+    0.9353
+   ],
+   [
+    211,
+    0.9236
+   ],
+   [
+    332,
+    0.9159
+   ],
+   [
+    189,
+    0.9121
+   ],
+   [
+    320,
+    0.9096
+   ],
+   [
+    331,
+    0.9006
+   ],
+   [
+    2,
+    0.8999
+   ],
+   [
+    333,
+    0.8987
+   ]
+  ]
+ },
+ {
+  "q": 1,
+  "video_id": "wJPjAJRhnxE",
+  "sub": "Event Perception",
+  "question": "What did the person in the video do after placing the boxed items on the chopping board?",
+  "answer": "Look at the receipt",
+  "ev": [
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "hard": [
+   [
+    560,
+    0.9437
+   ],
+   [
+    210,
+    0.94
+   ],
+   [
+    211,
+    0.9379
+   ],
+   [
+    735,
+    0.9363
+   ],
+   [
+    209,
+    0.9327
+   ],
+   [
+    733,
+    0.9318
+   ],
+   [
+    271,
+    0.9263
+   ],
+   [
+    213,
+    0.9262
+   ]
+  ]
+ },
+ {
+  "q": 2,
+  "video_id": "WUE4GxVQe4o",
+  "sub": "Entity Cognition",
+  "question": "In the video, when the woman in blue is showing off her necklace, on which side of the necklace is her red nail placed?",
+  "answer": "Right",
+  "ev": [
+   88,
+   89,
+   90
+  ],
+  "hard": [
+   [
+    111,
+    0.8767
+   ],
+   [
+    110,
+    0.8445
+   ],
+   [
+    94,
+    0.8393
+   ],
+   [
+    95,
+    0.8351
+   ],
+   [
+    113,
+    0.8272
+   ],
+   [
+    84,
+    0.8265
+   ],
+   [
+    101,
+    0.826
+   ],
+   [
+    116,
+    0.8234
+   ]
+  ]
+ },
+ {
+  "q": 3,
+  "video_id": "BV1bS421d7hg",
+  "sub": "Event Cognition",
+  "question": "In the video, after the protagonist packed the first portion of fries, which fry was put into the bag?",
+  "answer": "The first one",
+  "ev": [
+   30,
+   31,
+   32,
+   33
+  ],
+  "hard": [
+   [
+    48,
+    0.9298
+   ],
+   [
+    605,
+    0.9243
+   ],
+   [
+    38,
+    0.9217
+   ],
+   [
+    27,
+    0.9119
+   ],
+   [
+    107,
+    0.9119
+   ],
+   [
+    509,
+    0.9074
+   ],
+   [
+    41,
+    0.906
+   ],
+   [
+    45,
+    0.9057
+   ]
+  ]
+ },
+ {
+  "q": 4,
+  "video_id": "IsC2gln5p8E",
+  "sub": "Text Perception",
+  "question": "In the video, what is the opening time on Saturdays for the first store the protagonist visits?",
+  "answer": "7:30AM-9PM",
+  "ev": [
+   287,
+   288,
+   289,
+   290,
+   291
+  ],
+  "hard": [
+   [
+    294,
+    0.9497
+   ],
+   [
+    297,
+    0.9404
+   ],
+   [
+    298,
+    0.9375
+   ],
+   [
+    299,
+    0.9322
+   ],
+   [
+    295,
+    0.9314
+   ],
+   [
+    296,
+    0.9297
+   ],
+   [
+    301,
+    0.927
+   ],
+   [
+    730,
+    0.9251
+   ]
+  ]
+ },
+ {
+  "q": 5,
+  "video_id": "BV1vE421M7wH",
+  "sub": "Time Perception",
+  "question": "At [[1:17]] in the video, which team is ahead?",
+  "answer": "Ravens",
+  "ev": [
+   38,
+   39,
+   40
+  ],
+  "hard": [
+   [
+    726,
+    0.9678
+   ],
+   [
+    657,
+    0.9677
+   ],
+   [
+    656,
+    0.9674
+   ],
+   [
+    292,
+    0.9666
+   ],
+   [
+    163,
+    0.9663
+   ],
+   [
+    463,
+    0.9655
+   ],
+   [
+    105,
+    0.9654
+   ],
+   [
+    658,
+    0.9651
+   ]
+  ]
+ },
+ {
+  "q": 6,
+  "video_id": "BV1y94y1y7M6",
+  "sub": "Scene Perception",
+  "question": "When the helicopter is flying in the sky in the video, what is the scene on the ground in the picture?",
+  "answer": "valley",
+  "ev": [
+   59,
+   60
+  ],
+  "hard": [
+   [
+    64,
+    0.8794
+   ],
+   [
+    375,
+    0.7996
+   ],
+   [
+    288,
+    0.7918
+   ],
+   [
+    65,
+    0.7913
+   ],
+   [
+    396,
+    0.7899
+   ],
+   [
+    177,
+    0.7859
+   ],
+   [
+    144,
+    0.7825
+   ],
+   [
+    481,
+    0.7807
+   ]
+  ]
+ },
+ {
+  "q": 7,
+  "video_id": "BV15W4y1J7sx",
+  "sub": "2D Spatial Perception",
+  "question": "When the subtitles in the video say \"The lead is back to three points now, get ready\", what pattern is on the player's hat in the picture?",
+  "answer": "A hook pattern",
+  "ev": [
+   899,
+   900,
+   901,
+   902,
+   903
+  ],
+  "hard": [
+   [
+    1251,
+    0.9664
+   ],
+   [
+    1244,
+    0.961
+   ],
+   [
+    874,
+    0.961
+   ],
+   [
+    79,
+    0.9579
+   ],
+   [
+    861,
+    0.9572
+   ],
+   [
+    1110,
+    0.9571
+   ],
+   [
+    872,
+    0.9567
+   ],
+   [
+    940,
+    0.955
+   ]
+  ]
+ },
+ {
+  "q": 8,
+  "video_id": "lSDeo8H3aj0",
+  "sub": "Hallucination",
+  "question": "Among the following statements in the video, which options are correct when the protagonist of the video puts the game box into the carton: 1. There is only one game box in the carton 2. The carton is placed on the table 3. The packaged carton is placed on the left side of the protagonist of the video 4. The table under the carton is made of iron.",
+  "answer": "2 and 3",
+  "ev": [
+   325,
+   326,
+   327,
+   328
+  ],
+  "hard": [
+   [
+    332,
+    0.9551
+   ],
+   [
+    336,
+    0.9438
+   ],
+   [
+    377,
+    0.9416
+   ],
+   [
+    345,
+    0.9411
+   ],
+   [
+    354,
+    0.9407
+   ],
+   [
+    348,
+    0.9398
+   ],
+   [
+    353,
+    0.9398
+   ],
+   [
+    334,
+    0.9396
+   ]
+  ]
+ },
+ {
+  "q": 9,
+  "video_id": "LmrKejHOaG4",
+  "sub": "Time Cognition",
+  "question": "In the video, when the protagonist demonstrated the \"SQUAT\" movement, how long did he demonstrate it?",
+  "answer": "45 seconds",
+  "ev": [
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75
+  ],
+  "hard": [
+   [
+    554,
+    0.9515
+   ],
+   [
+    170,
+    0.9514
+   ],
+   [
+    190,
+    0.9504
+   ],
+   [
+    173,
+    0.9489
+   ],
+   [
+    187,
+    0.9485
+   ],
+   [
+    80,
+    0.9475
+   ],
+   [
+    188,
+    0.9467
+   ],
+   [
+    192,
+    0.9464
+   ]
+  ]
+ },
+ {
+  "q": 10,
+  "video_id": "BV1zH4y13792",
+  "sub": "Text Cognition",
+  "question": "In the video, when the protagonist sees the CPR equipment, where is the word \"Thales\" in front of the word \"disposable product\"?",
+  "answer": "Above",
+  "ev": [
+   71,
+   72,
+   73
+  ],
+  "hard": [
+   [
+    100,
+    0.8863
+   ],
+   [
+    61,
+    0.8837
+   ],
+   [
+    64,
+    0.878
+   ],
+   [
+    124,
+    0.8765
+   ],
+   [
+    98,
+    0.8753
+   ],
+   [
+    97,
+    0.8734
+   ],
+   [
+    142,
+    0.8706
+   ],
+   [
+    58,
+    0.8665
+   ]
+  ]
+ },
+ {
+  "q": 11,
+  "video_id": "BV1dW4y1P7rm",
+  "sub": "Scene Cognition",
+  "question": "How does the environment change throughout the skateboarding process?",
+  "answer": "Mountain-Forest",
+  "ev": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   361,
+   362,
+   363,
+   364,
+   365,
+   366,
+   367,
+   368,
+   369,
+   370,
+   371,
+   372,
+   373,
+   374,
+   375,
+   376,
+   377,
+   378,
+   379,
+   380,
+   381,
+   382,
+   383,
+   384,
+   385,
+   386,
+   387,
+   388,
+   389,
+   390,
+   391,
+   392,
+   393,
+   394,
+   395,
+   396
+  ],
+  "hard": [
+   [
+    414,
+    0.97
+   ],
+   [
+    523,
+    0.9699
+   ],
+   [
+    512,
+    0.9696
+   ],
+   [
+    455,
+    0.9693
+   ],
+   [
+    413,
+    0.9693
+   ],
+   [
+    473,
+    0.9693
+   ],
+   [
+    516,
+    0.969
+   ],
+   [
+    466,
+    0.9689
+   ]
+  ]
+ },
+ {
+  "q": 12,
+  "video_id": "BV1nC41177yp",
+  "sub": "Entity Perception",
+  "question": "In the video, when the subtitles mention \"God knows, the earth knows, you know, I know\", there are several men on the screen",
+  "answer": "one",
+  "ev": [
+   165,
+   166,
+   167,
+   168,
+   169,
+   170,
+   171,
+   172,
+   173,
+   174,
+   175,
+   176,
+   177,
+   178,
+   179,
+   180,
+   181,
+   182,
+   183,
+   184,
+   185,
+   186
+  ],
+  "hard": [
+   [
+    220,
+    0.9692
+   ],
+   [
+    199,
+    0.9687
+   ],
+   [
+    209,
+    0.9675
+   ],
+   [
+    206,
+    0.9674
+   ],
+   [
+    214,
+    0.9671
+   ],
+   [
+    205,
+    0.9665
+   ],
+   [
+    215,
+    0.9658
+   ],
+   [
+    153,
+    0.9638
+   ]
+  ]
+ },
+ {
+  "q": 13,
+  "video_id": "BV1Jr4y1W7Cj",
+  "sub": "Event Perception",
+  "question": "In the video, how many times did the protagonist surf in the waterway created by the waves?",
+  "answer": "Five times",
+  "ev": [
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   122,
+   123,
+   124,
+   125,
+   131,
+   132,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138,
+   139,
+   140
+  ],
+  "hard": [
+   [
+    62,
+    0.9697
+   ],
+   [
+    70,
+    0.9658
+   ],
+   [
+    144,
+    0.9655
+   ],
+   [
+    9,
+    0.9652
+   ],
+   [
+    24,
+    0.965
+   ],
+   [
+    69,
+    0.9648
+   ],
+   [
+    146,
+    0.9648
+   ],
+   [
+    85,
+    0.9647
+   ]
+  ]
+ },
+ {
+  "q": 14,
+  "video_id": "BV1FN411Y714",
+  "sub": "Entity Cognition",
+  "question": "When the protagonist in the video is checking the car, there is something in the front right corner of the car?",
+  "answer": "Black motorcycle",
+  "ev": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "hard": [
+   [
+    343,
+    0.9504
+   ],
+   [
+    34,
+    0.9491
+   ],
+   [
+    32,
+    0.9461
+   ],
+   [
+    341,
+    0.9438
+   ],
+   [
+    342,
+    0.9425
+   ],
+   [
+    25,
+    0.9414
+   ],
+   [
+    33,
+    0.9373
+   ],
+   [
+    345,
+    0.9366
+   ]
+  ]
+ },
+ {
+  "q": 15,
+  "video_id": "krTt9XkhVEU",
+  "sub": "Event Cognition",
+  "question": "Why did the protagonist of the video open the hood of the truck after introducing it?",
+  "answer": "Because he wants to check the engine.",
+  "ev": [
+   31,
+   32,
+   33,
+   34
+  ],
+  "hard": [
+   [
+    38,
+    0.9548
+   ],
+   [
+    56,
+    0.9484
+   ],
+   [
+    55,
+    0.9406
+   ],
+   [
+    47,
+    0.9213
+   ],
+   [
+    52,
+    0.8953
+   ],
+   [
+    45,
+    0.8903
+   ],
+   [
+    39,
+    0.8837
+   ],
+   [
+    359,
+    0.8711
+   ]
+  ]
+ },
+ {
+  "q": 16,
+  "video_id": "RR8bljd0vQM",
+  "sub": "Text Perception",
+  "question": "In the video, at the beginning, when the three women are sitting against the wall, what is the English on the wall?",
+  "answer": "BROADWAY",
+  "ev": [
+   1,
+   2,
+   3
+  ],
+  "hard": [
+   [
+    19,
+    0.8989
+   ],
+   [
+    6,
+    0.7954
+   ],
+   [
+    18,
+    0.7934
+   ],
+   [
+    710,
+    0.7618
+   ],
+   [
+    22,
+    0.7618
+   ],
+   [
+    8,
+    0.7524
+   ],
+   [
+    21,
+    0.752
+   ],
+   [
+    709,
+    0.7499
+   ]
+  ]
+ },
+ {
+  "q": 17,
+  "video_id": "F8RkhM9jUxw",
+  "sub": "Time Perception",
+  "question": "What's that yellow thing in the upper left corner of the [[00:21:00,00:22:00]] section in the video?",
+  "answer": "Card remover",
+  "ev": [
+   630,
+   631,
+   632,
+   633,
+   634,
+   635,
+   636,
+   637,
+   638,
+   639,
+   640,
+   641,
+   642,
+   643,
+   644,
+   645,
+   646,
+   647,
+   648,
+   649,
+   650,
+   651,
+   652,
+   653,
+   654,
+   655,
+   656,
+   657,
+   658,
+   659,
+   660
+  ],
+  "hard": [
+   [
+    619,
+    0.9666
+   ],
+   [
+    610,
+    0.9655
+   ],
+   [
+    618,
+    0.9647
+   ],
+   [
+    597,
+    0.9604
+   ],
+   [
+    626,
+    0.9603
+   ],
+   [
+    595,
+    0.9593
+   ],
+   [
+    695,
+    0.9592
+   ],
+   [
+    598,
+    0.9586
+   ]
+  ]
+ },
+ {
+  "q": 18,
+  "video_id": "BV1iq4y1Z7Cj",
+  "sub": "Scene Perception",
+  "question": "What is the environment like when wearing goggles in the video?",
+  "answer": "indoor",
+  "ev": [
+   136,
+   137,
+   138,
+   139
+  ],
+  "hard": [
+   [
+    238,
+    0.9699
+   ],
+   [
+    253,
+    0.9618
+   ],
+   [
+    254,
+    0.9513
+   ],
+   [
+    148,
+    0.9469
+   ],
+   [
+    150,
+    0.9445
+   ],
+   [
+    251,
+    0.9427
+   ],
+   [
+    151,
+    0.9425
+   ],
+   [
+    149,
+    0.9387
+   ]
+  ]
+ },
+ {
+  "q": 19,
+  "video_id": "BV1Gm4y1g7D4",
+  "sub": "2D Spatial Perception",
+  "question": "In the video, there is a black panel between the front and back seats of the first car. What are they?",
+  "answer": "48-inch screen",
+  "ev": [
+   112,
+   113,
+   114
+  ],
+  "hard": [
+   [
+    190,
+    0.9409
+   ],
+   [
+    191,
+    0.9408
+   ],
+   [
+    189,
+    0.9243
+   ],
+   [
+    194,
+    0.9222
+   ],
+   [
+    192,
+    0.921
+   ],
+   [
+    198,
+    0.9204
+   ],
+   [
+    193,
+    0.9186
+   ],
+   [
+    196,
+    0.9145
+   ]
+  ]
+ },
+ {
+  "q": 20,
+  "video_id": "b1IhdfmMsgs",
+  "sub": "Hallucination",
+  "question": "In the video, when the protagonist is filling the shelves with goods, what are the correct things that appear behind him? 1. Double-sided shelves 2. Fitness equipment 3. Food and beverages 4. Seafood",
+  "answer": "1 and 3",
+  "ev": [
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "hard": [
+   [
+    349,
+    0.9573
+   ],
+   [
+    344,
+    0.9516
+   ],
+   [
+    28,
+    0.9459
+   ],
+   [
+    198,
+    0.9441
+   ],
+   [
+    352,
+    0.9431
+   ],
+   [
+    350,
+    0.9427
+   ],
+   [
+    118,
+    0.9415
+   ],
+   [
+    257,
+    0.9415
+   ]
+  ]
+ },
+ {
+  "q": 21,
+  "video_id": "pXbYjxxSk1M",
+  "sub": "Time Cognition",
+  "question": "In the video, how long did the person in green and black push the ski sled down the slope?",
+  "answer": "3 seconds",
+  "ev": [
+   433,
+   434,
+   435,
+   436,
+   437
+  ],
+  "hard": [
+   [
+    452,
+    0.9697
+   ],
+   [
+    238,
+    0.9662
+   ],
+   [
+    417,
+    0.9654
+   ],
+   [
+    429,
+    0.9639
+   ],
+   [
+    418,
+    0.9626
+   ],
+   [
+    414,
+    0.9619
+   ],
+   [
+    413,
+    0.9618
+   ],
+   [
+    419,
+    0.9617
+   ]
+  ]
+ },
+ {
+  "q": 22,
+  "video_id": "BV1wV4y1C7P4",
+  "sub": "Text Cognition",
+  "question": "In the video, when the protagonist was chatting up the female cosplayer in pink clothes, on which side of the three words \"convenience store\" was the arrow on the red sign next to them?",
+  "answer": "Lower side",
+  "ev": [
+   212,
+   213,
+   214,
+   215,
+   216,
+   217,
+   218,
+   219,
+   220,
+   221,
+   222,
+   223,
+   224,
+   225
+  ],
+  "hard": [
+   [
+    205,
+    0.9435
+   ],
+   [
+    204,
+    0.9419
+   ],
+   [
+    241,
+    0.923
+   ],
+   [
+    558,
+    0.9131
+   ],
+   [
+    240,
+    0.9047
+   ],
+   [
+    600,
+    0.9003
+   ],
+   [
+    206,
+    0.8996
+   ],
+   [
+    458,
+    0.8968
+   ]
+  ]
+ },
+ {
+  "q": 23,
+  "video_id": "BV1zH4y13792",
+  "sub": "Scene Cognition",
+  "question": "In the video, where did the protagonist go first and then?",
+  "answer": "Home - Sidewalk - Medical Exhibition",
+  "ev": [
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   250,
+   251,
+   252,
+   253,
+   254,
+   255,
+   256,
+   257,
+   258,
+   259,
+   260,
+   261,
+   262,
+   263,
+   264,
+   265,
+   266,
+   267,
+   268,
+   269,
+   270,
+   271,
+   272,
+   273,
+   274,
+   275,
+   276,
+   277,
+   278,
+   279,
+   280,
+   281,
+   282,
+   283,
+   284,
+   285,
+   286,
+   287,
+   288,
+   289,
+   290,
+   291,
+   292,
+   293,
+   294,
+   295,
+   296,
+   297,
+   298,
+   299,
+   300,
+   301,
+   302,
+   303,
+   304,
+   305,
+   306,
+   307,
+   308,
+   309,
+   310,
+   311,
+   312,
+   313,
+   314,
+   315,
+   316,
+   317,
+   318,
+   319,
+   320,
+   321,
+   322,
+   323,
+   324,
+   325,
+   326,
+   327,
+   328,
+   329,
+   330,
+   331,
+   332,
+   333,
+   334,
+   335,
+   336,
+   337,
+   338,
+   339,
+   340,
+   341,
+   342,
+   343,
+   344,
+   345,
+   346,
+   347,
+   348,
+   349,
+   350,
+   351,
+   352,
+   353,
+   354,
+   355,
+   356,
+   357,
+   358,
+   359,
+   360,
+   361,
+   362,
+   363,
+   364,
+   365,
+   366,
+   367,
+   368,
+   369,
+   370,
+   371,
+   372,
+   373,
+   374,
+   375
+  ],
+  "hard": [
+   [
+    7,
+    0.9692
+   ],
+   [
+    11,
+    0.9654
+   ],
+   [
+    412,
+    0.95
+   ],
+   [
+    0,
+    0.9489
+   ],
+   [
+    411,
+    0.9395
+   ],
+   [
+    382,
+    0.9367
+   ],
+   [
+    378,
+    0.9354
+   ],
+   [
+    383,
+    0.9094
+   ]
+  ]
+ }
+]

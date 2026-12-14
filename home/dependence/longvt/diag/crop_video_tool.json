@@ -1,0 +1,33 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "crop_video",
+   "description": "Crop a video to a specified duration.",
+   "parameters": {
+    "properties": {
+     "video_path": {
+      "default": null,
+      "description": "Path to the video file",
+      "title": "Video Path",
+      "type": "string"
+     },
+     "start_time": {
+      "default": null,
+      "description": "Start time in seconds",
+      "title": "Start Time",
+      "type": "number"
+     },
+     "end_time": {
+      "default": null,
+      "description": "End time in seconds, must be > start_time",
+      "title": "End Time",
+      "type": "number"
+     }
+    },
+    "title": "crop_videoArguments",
+    "type": "object"
+   }
+  }
+ }
+]

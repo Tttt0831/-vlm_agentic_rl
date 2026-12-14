@@ -1,0 +1,430 @@
+TY  - RPRT
+TI  - LongVT: Incentivizing "Thinking with Long Videos" via Native Tool Calling
+AU  - Zuhao Yang
+AU  - Sudong Wang
+AU  - Kaichen Zhang
+AU  - Keming Wu
+AU  - Sicong Leng
+AU  - Yifan Zhang
+AU  - Bo Li
+AU  - Chengwei Qin
+AU  - Shijian Lu
+AU  - Xingxuan Li
+AU  - Lidong Bing
+PY  - 2025
+DA  - 2025/11/25
+AB  - Large multimodal models (LMMs) have shown great potential for video reasoning with textual Chain-of-Thought. However, they remain vulnerable to hallucinations, especially when processing long-form videos where evidence is sparse and temporally dispersed. Inspired by how humans comprehend long videos - by first skimming globally and then examining relevant clips for details - we introduce LongVT, an end-to-end agentic framework that enables "Thinking with Long Videos" via interleaved Multimodal Chain-of-Tool-Thought. Specifically, we exploit LMMs' inherent temporal grounding ability as a native video cropping tool to zoom in on a specific video clip and resample finer-grained video frames. This global-to-local reasoning loop continues until answers are grounded in retrieved visual evidence. Given the scarcity of fine-grained question-answering (QA) data for the long video reasoning task, we curate and will release a data suite named VideoSIAH to facilitate both training and evaluation. Specifically, our training dataset consists of 247.9K samples for tool-integrated cold-start supervised fine-tuning, 1.6K samples for agentic reinforcement learning, and 15.4K samples for agentic reinforcement fine-tuning, respectively. Our evaluation benchmark consists of 1,280 QA pairs that are carefully curated through a semi-automatic data pipeline with human-in-the-loop validation. With a meticulously designed three-stage training strategy and extensive empirical validation, LongVT consistently outperforms existing strong baselines across four challenging long-video understanding and reasoning benchmarks. Our codes, data, and model checkpoints are publicly available at https://github.com/EvolvingLMMs-Lab/LongVT .
+UR  - https://arxiv.org/abs/2511.20785
+L1  - https://arxiv.org/pdf/2511.20785
+PB  - arXiv
+SN  - arXiv:2511.20785
+J2  - LongVT
+ST  - LongVT
+KW  - vlm_agentic_rl
+KW  - 模态:视频
+KW  - 重要性:重要
+N1  - 发表：CVPR 2026（MiroMind / NTU / LMMs-Lab）<br>一句话结论：视频版裁剪工具 RL 的代表作；相对稠密采样基座平均只 +1.7，大头增益在自建基准上，且与 DeepEyes/PyVision 在工具奖励上结论矛盾。<br>Notion 精读：<a href="https://app.notion.com/41a466b80f75812f9491e13050524a3f">https://app.notion.com/41a466b80f75812f9491e13050524a3f</a>
+ER  - 
+
+TY  - RPRT
+TI  - AdaCodec: A Predictive Visual Code for Video MLLMs
+AU  - Haowen Hou
+AU  - Zhen Huang
+AU  - Zheming Liang
+AU  - Qingyi Si
+AU  - Chenglin Li
+AU  - Shuai Dong
+AU  - Kele Shao
+AU  - Ruilin Li
+AU  - Dianyi Wang
+AU  - Nan Duan
+AU  - Jiaqi Wang
+PY  - 2026
+DA  - 2026/06/01
+AB  - Video is temporally redundant: adjacent frames usually share most objects, background, and layout. Yet existing video multimodal large language models (video MLLMs) usually encode each sampled frame as an independent RGB image, causing visual tokens to repeat content already present in earlier frames. This suggests a more direct video interface: send a full reference frame only when the scene cannot be predicted well from prior context, and otherwise transmit a compact description of inter-frame changes. We call this interface a \emph{predictive visual code}, and instantiate it for video MLLMs as \textbf{AdaCodec}. AdaCodec spends full visual tokens on a reference frame only when its conditional predictive cost is high; otherwise, it encodes inter-frame changes, including motion and prediction residuals, as compact P-tokens. Across all eleven benchmarks, AdaCodec improves over the Qwen3-VL-8B per-frame RGB baseline at a matched visual-token budget. Even at $1/7$ the budget, AdaCodec with 32k tokens surpasses the 224k baseline on all long-video benchmarks; on five general-video benchmarks, it raises the average score while substantially cutting time-to-first-token from 9.26s to 1.62s.
+UR  - https://arxiv.org/abs/2606.02569
+L1  - https://arxiv.org/pdf/2606.02569
+PB  - arXiv
+SN  - arXiv:2606.02569
+J2  - AdaCodec
+ST  - AdaCodec
+KW  - vlm_agentic_rl
+KW  - 模态:视频
+KW  - 重要性:重要
+N1  - 发表：arXiv 预印本（京东实习，2026-06）<br>一句话结论：仿视频编码：只有「预测不了」的帧才发完整 256 token，其余帧把运动矢量和残差压成 16 个 token。在 Qwen3-VL-8B 上用 1/7 的 token 不掉分，等预算时全面提升，时序/运动类基准收益更明显。是「用预测误差决定记什么」的实例。<br>Notion 精读：<a href="https://app.notion.com/41d466b80f75816ca89ddbd0f80e331e">https://app.notion.com/41d466b80f75816ca89ddbd0f80e331e</a>
+ER  - 
+
+TY  - RPRT
+TI  - DeepEyes: Incentivizing "Thinking with Images" via Reinforcement Learning
+AU  - Ziwei Zheng
+AU  - Michael Yang
+AU  - Jack Hong
+AU  - Chenxiao Zhao
+AU  - Guohai Xu
+AU  - Le Yang
+AU  - Chao Shen
+AU  - Xing Yu
+PY  - 2025
+DA  - 2025/05/20
+AB  - Large Vision-Language Models excel at multimodal understanding but struggle to deeply integrate visual information into their predominantly text-based reasoning processes, a key challenge in mirroring human cognition. To address this, we introduce DeepEyes, a model that learns to "think with images", trained end-to-end with reinforcement learning without requiring pre-collected reasoning data for cold-start supervised fine-tuning (SFT). Notably, this ability emerges natively, leveraging the model's own grounding capability as an intrinsic function rather than relying on external specialized models or APIs. We enable this capability through active perception, where the model learns to strategically ground its reasoning in visual information, guided by a tailored data selection and reward strategy. DeepEyes achieves significant performance gains on general perception and reasoning benchmarks and also demonstrates improvement in grounding, hallucination, and mathematical reasoning tasks. Interestingly, we observe the distinct evolution of active perception from initial exploration to efficient and accurate exploitation, and diverse thinking patterns that closely mirror human visual reasoning processes. Code is available at https://github.com/Visual-Agent/DeepEyes.
+UR  - https://arxiv.org/abs/2505.14362
+L1  - https://arxiv.org/pdf/2505.14362
+PB  - arXiv
+SN  - arXiv:2505.14362
+J2  - DeepEyes
+ST  - DeepEyes
+KW  - vlm_agentic_rl
+KW  - 模态:图像
+KW  - 重要性:重要
+N1  - 发表：ICLR 2026（小红书 + 西安交大）<br>一句话结论：无需 SFT 冷启动即可用 RL 学会裁剪放大；但自家表 9 显示纯文本 RL 已拿走 V*/HR-4K 大部分增益，工具只在 HR-8K 明显有用。<br>Notion 精读：<a href="https://app.notion.com/41a466b80f7581aebf4dfa1744197bcc">https://app.notion.com/41a466b80f7581aebf4dfa1744197bcc</a>
+ER  - 
+
+TY  - RPRT
+TI  - Streaming Video Question-Answering with In-context Video KV-Cache Retrieval
+AU  - Shangzhe Di
+AU  - Zhelun Yu
+AU  - Guanghao Zhang
+AU  - Haoyuan Li
+AU  - Tao Zhong
+AU  - Hao Cheng
+AU  - Bolin Li
+AU  - Wanggui He
+AU  - Fangxun Shu
+AU  - Hao Jiang
+PY  - 2025
+DA  - 2025/03/01
+AB  - We propose ReKV, a novel training-free approach that enables efficient streaming video question-answering (StreamingVQA), by seamlessly integrating with existing Video Large Language Models (Video-LLMs). Traditional VideoQA systems struggle with long videos, as they must process entire videos before responding to queries, and repeat this process for each new question. In contrast, our approach analyzes long videos in a streaming manner, allowing for prompt responses as soon as user queries are received. Building on a common Video-LLM, we first incorporate a sliding-window attention mechanism, ensuring that input frames attend to a limited number of preceding frames, thereby reducing computational overhead. To prevent information loss, we store processed video key-value caches (KV-Caches) in RAM and disk, reloading them into GPU memory as needed. Additionally, we introduce a retrieval method that leverages an external retriever or the parameters within Video-LLMs to retrieve only query-relevant KV-Caches, ensuring both efficiency and accuracy in question answering. ReKV enables the separation of video encoding and question-answering across different processes and GPUs, significantly enhancing the efficiency of StreamingVQA. Through comprehensive experimentation, we validate the efficacy and practicality of our approach, which significantly boosts efficiency and enhances applicability over existing VideoQA models.
+UR  - https://arxiv.org/abs/2503.00540
+L1  - https://arxiv.org/pdf/2503.00540
+PB  - arXiv
+SN  - arXiv:2503.00540
+J2  - ReKV
+ST  - ReKV
+KW  - vlm_agentic_rl
+KW  - 模态:视频
+KW  - 重要性:核心
+N1  - 发表：ICLR 2025<br>一句话结论：存下全部 KV，问题来了用问题 query 匹配帧的 key 取回相关帧（就是「query 命中 key」）。QAEgo4D 上召回率达 70%，却只追回 oracle 增益的约四分之一。<br>Notion 精读：<a href="https://app.notion.com/41c466b80f75815181abf7eccab92af2">https://app.notion.com/41c466b80f75815181abf7eccab92af2</a>
+ER  - 
+
+TY  - RPRT
+TI  - ParaVT: Taming the Tool Prior Paradox for Parallel Tool Use in Agentic Video Reinforcement Learning
+AU  - Zuhao Yang
+AU  - Kaichen Zhang
+AU  - Sudong Wang
+AU  - Keming Wu
+AU  - Zhongyu Yang
+AU  - Bo Li
+AU  - Xiaojuan Qi
+AU  - Shijian Lu
+AU  - Xingxuan Li
+AU  - Lidong Bing
+PY  - 2026
+DA  - 2026/05/19
+AB  - Training large multimodal models (LMMs) via reinforcement learning (RL) to natively invoke video-processing tools (e.g., cropping) has become a promising route to long-video understanding. However, most existing agentic Video-LMMs dispatch tool calls sequentially (i.e., one per turn). Sequential tool calling can propagate localization errors, accumulate irrelevant context, and require an additional main-model generation for each successive crop. We introduce ParaVT, a multi-agent RL framework for Parallel Video Tool calling, dispatching multiple time-window crops in a single turn, allowing evidence from multiple temporal windows to be examined concurrently. Yet applying standard Group Relative Policy Optimization (GRPO) to ParaVT reveals an obstacle we term the Tool Prior Paradox: inherited tool-use priors appear to support exploration while competing with the output format learned during supervised fine-tuning. Standard RL can also settle on tool skipping. A comparison with a model with weaker tool-use priors shows stable formatting but no tool calls during RL, consistent with a trade-off between format stability and tool exploration. We propose PARA-GRPO (Parseability-Anchored and Ratio-gAted GRPO), which augments standard RL with two complementary mechanisms: (i) a format reward that encourages tag closure and penalizes unclosed reasoning blocks, and (ii) a per-prompt randomization of the overview-frame budget to create a reward advantage for tool use when the overview provides insufficient evidence. Across six long-video understanding benchmarks, ParaVT improves over the Qwen3-VL baseline by +7.9% on average, with PARA-GRPO raising training-time format reward from 0.13 to a peak of 0.64. These findings highlight the need to account for inherited tool-use priors when designing RL methods for long-video understanding.
+UR  - https://arxiv.org/abs/2605.20342
+L1  - https://arxiv.org/pdf/2605.20342
+PB  - arXiv
+SN  - arXiv:2605.20342
+J2  - ParaVT
+ST  - ParaVT
+KW  - vlm_agentic_rl
+KW  - 模态:视频
+KW  - 重要性:核心
+N1  - 发表：NeurIPS 2026（Apodex / NTU / HKU / LMMs-Lab，与 LongVT 同组）<br>一句话结论：视频侧离我们最近：用「每题随机缩减概览帧数」制造信息缺口，防止 RL 放弃工具；但只把它当训练技巧，且子智能体返回的是文字摘要而不是帧，增益大头来自 SFT。<br>Notion 精读：<a href="https://app.notion.com/41a466b80f75814ab138eb10e917aebd">https://app.notion.com/41a466b80f75814ab138eb10e917aebd</a>
+ER  - 
+
+TY  - RPRT
+TI  - What Does Vision Tool-Use Reinforcement Learning Really Learn? Disentangling Tool-Induced and Intrinsic Effects for Crop-and-Zoom
+AU  - Yan Ma
+AU  - Weiyu Zhang
+AU  - Tianle Li
+AU  - Linge Du
+AU  - Xuyang Shen
+AU  - Pengfei Liu
+PY  - 2026
+DA  - 2026/02/01
+AB  - Vision tool-use reinforcement learning (RL) can equip vision language models with visual operators such as crop-and-zoom and achieves strong performance gains, yet it remains unclear whether these gains are driven by improvements in tool use or evolving intrinsic capabilities. We introduce MED (Measure--Explain--Diagnose), a coarse-to-fine framework that disentangles intrinsic capability changes from tool-induced effects, decomposes the tool-induced performance difference into gain and harm terms, and probes the mechanisms driving their evolution. Across checkpoint-level analyses in the crop-and-zoom setting on two VLMs with different tool priors and six benchmarks, we find that improvements are dominated by intrinsic learning, while tool-use RL mainly reduces tool-induced harm (e.g., fewer call-induced errors and weaker tool schema interference) and yields limited progress in tool-based correction of intrinsic failures. Overall, in the crop-and-zoom setting studied here, current vision tool-use RL learns to coexist safely with tools rather than master them.
+UR  - https://arxiv.org/abs/2602.01334
+L1  - https://arxiv.org/pdf/2602.01334
+PB  - arXiv
+SN  - arXiv:2602.01334
+J2  - MED
+ST  - MED
+KW  - vlm_agentic_rl
+KW  - 模态:图像
+KW  - 重要性:核心
+N1  - 发表：ICML 2026（上交 / MiniMax / 复旦 / 北大 / 港中文）<br>一句话结论：把工具 RL 的增益拆成「内在能力变强」和「工具带来的」：超过 70% 来自前者；RL 主要学会「别被工具坑」，而不是用工具纠正自己做不对的题。<br>Notion 精读：<a href="https://app.notion.com/41a466b80f758158a37ac6da29fb467b">https://app.notion.com/41a466b80f758158a37ac6da29fb467b</a>
+ER  - 
+
+TY  - RPRT
+TI  - LiveVLM: Efficient Online Video Understanding via Streaming-Oriented KV Cache and Retrieval
+AU  - Zhenyu Ning
+AU  - Guangda Liu
+AU  - Qihao Jin
+AU  - Chengwei Li
+AU  - Wenchao Ding
+AU  - Minyi Guo
+AU  - Jieru Zhao
+PY  - 2025
+DA  - 2025/05/21
+AB  - Recent developments in Video Large Language Models (Video LLMs) have enabled models to process hour-long videos and exhibit exceptional performance. Nonetheless, the Key-Value (KV) cache expands linearly over time, leading to substantial memory overhead and response delay--critical challenges in various real-world online applications, such as Deepseek services, autonomous driving and robotics. To mitigate these issues, we propose $\textbf{LiveVLM}$, a training-free and query-agnostic framework specifically designed for online video understanding and real-time interaction. LiveVLM employs a Vision Sink Bucketing (VSB) mechanism to process video streams in real time, retain long-term video details and eliminate redundant KVs. This mechanism utilizes vision-to-vision attention scores as the metric and seeks to maximize the coverage of contextual information during compression. Noting that KV cache compressed in a query-agnostic manner inevitably retains irrelevant information for specific queries, LiveVLM incorporates a Position-agnostic KV Retrieval (PaR) mechanism to reduce interference from redundant context. The keypoint of PaR lies in decoupling positional embeddings to enhance the similarity between key tensors, thereby supporting efficient retrieval at the granularity of pages. Extensive experiments demonstrate that LiveVLM enables the foundation LLaVA-OneVision model to achieve state-of-the-art accuracy among both training-free query-agnostic methods and training-based online models.
+UR  - https://arxiv.org/abs/2505.15269
+L1  - https://arxiv.org/pdf/2505.15269
+PB  - arXiv
+SN  - arXiv:2505.15269
+J2  - LiveVLM
+ST  - LiveVLM
+DO  - 10.1145/3770743.3804012
+KW  - vlm_agentic_rl
+KW  - 模态:视频
+KW  - 重要性:参考
+N1  - 发表：DAC 2026（上交 / 复旦）<br>一句话结论：看的时候按视觉 token 之间的注意力压缩 KV（不知道问题），问题来了去掉位置编码再按页检索；在 24GB 显存内和 ReKV、StreamMem 差不多，差距只有 1 分左右。<br>Notion 精读：<a href="https://app.notion.com/41c466b80f7581dd9013dac00081c3cb">https://app.notion.com/41c466b80f7581dd9013dac00081c3cb</a>
+ER  - 
+
+TY  - RPRT
+TI  - Thinking With Tools, Not With Pixels: Tool Calls as Text Scaffolds for Visual Reasoning
+AU  - Jiahao Shao
+AU  - Yuanbo Yang
+AU  - Yiyi Liao
+AU  - Yujun Shen
+AU  - Ceyuan Yang
+AU  - Yinghao Xu
+PY  - 2026
+DA  - 2026/08/10
+AB  - Tool-augmented vision-language models increasingly "think with images": they call crop, zoom, or code tools and reason over the returned pixels. However, recent work using blind tests, gain decompositions, and attention analyses has shown that returned images contribute little, raising the question: if pixels do not carry the gain, what does? We hypothesize that the load-bearing signal is the structured text emitted before any returned pixel arrives: tool name, coordinates, target description, and intent. This textual scaffold encodes where to look and what to find. We introduce TextCall (call-but-no-return) to test this: it keeps the scaffold but replaces returned images with the text placeholder [Image output skipped]. Three studies support the hypothesis. (i) Non-necessity of returned pixels: across LoRA, full fine-tuning, and RL, TextCall matches or exceeds full thinking-with-images; under RL it preserves tool use at the reported checkpoint, avoiding the failure mode where, under matched settings, seeing the returned image causes the model to stop calling tools and answer directly. (ii) Sufficiency of the scaffold: on matched training queries, scaffold-only input yields equivalent accuracy to returned-image input. (iii) Component specificity: decomposing the scaffold into reasoning text and spatial code shows both components contribute, with the dominant one varying by task. Together these results support the Tool-Call Scaffold Hypothesis: in current thinking-with-images distributions, the active signal is the structured text emitted at tool-call time; the returned image is a redundant carrier. TextCall preserves accuracy while reducing latency by 29-46% and eliminating tool-execution API calls. Our claims hold for current thinking-with-images benchmarks; constructing tasks where pixels are genuinely load-bearing remains an open direction.
+UR  - https://arxiv.org/abs/2608.09682
+L1  - https://arxiv.org/pdf/2608.09682
+PB  - arXiv
+SN  - arXiv:2608.09682
+J2  - TextCall
+ST  - TextCall
+KW  - vlm_agentic_rl
+KW  - 模态:图像
+KW  - 重要性:核心
+N1  - 发表：arXiv 预印本（HKUST / CUHK / 蚂蚁 / 浙大）<br>一句话结论：训练和推理都只保留工具调用文本、不回传裁剪图，效果持平或更好；在现有图像基准上，返回的像素是冗余载体。作者自己把「像素真正承重的任务」列为开放方向。<br>Notion 精读：<a href="https://app.notion.com/41a466b80f7581968a3ddeeef9ea988d">https://app.notion.com/41a466b80f7581968a3ddeeef9ea988d</a>
+ER  - 
+
+TY  - RPRT
+TI  - Watch-Think-Interact: Bootstrapping Long-Horizon Multi-Turn Streaming Video Reasoning with Reinforcement Learning
+AU  - Ziheng Huang
+AU  - Yicheng Bao
+AU  - Xueheng Li
+AU  - Zhenkun Gao
+AU  - Bangwei Liu
+AU  - Kunquan Li
+AU  - Yuxiang Shen
+AU  - Bangyan Li
+AU  - Xuejiao Wang
+AU  - Changbo Wang
+AU  - Gaoqi He
+PY  - 2026
+DA  - 2026/09/29
+AB  - Streaming video assistance requires models to answer asynchronous questions from an observed prefix under a fixed context budget. Existing approaches model response timing or compress history, but an online state formed before future questions are known can omit visual details before later questions reveal their relevance; the retained state alone cannot recover them. We introduce Watch-Think-Interact (WTI), a closed-loop framework for multi-question streaming video reasoning. WTI maintains compact natural-language memory entries tagged with source-video time ranges; these entries support direct reasoning when sufficient and otherwise anchor selective recall of finer visual evidence. For each question, WTI answers when current context and memory suffice, continues watching when required evidence has not appeared, or recalls a relevant past interval and decides again after incorporating the returned chunks, without replaying the full observed history. To train this behavior, we construct WTI-82K, comprising 82,335 timed questions across 4,812 causally aligned trajectories, and develop Stream-GDPO to optimize complete multi-question streaming rollouts using trajectory-level feedback for response timing, source-video recall, and memory updates. WTI achieves state-of-the-art aggregate performance among the compared open-source streaming baselines, reaching 83.3% on StreamingBench and 73.6% weighted overall accuracy on OVO-Bench.
+UR  - https://arxiv.org/abs/2609.37035
+L1  - https://arxiv.org/pdf/2609.37035
+PB  - arXiv
+SN  - arXiv:2609.37035
+J2  - WTI
+ST  - WTI
+KW  - vlm_agentic_rl
+KW  - 模态:视频
+KW  - 重要性:核心
+N1  - 发表：arXiv 预印本（华东师大 / 中科大 / 厦大）<br>一句话结论：和我们设定最接近的一篇：流式视频、问题异步到达、带时间标签的文字记忆加回看原视频、用 RL 训练。但回看奖励是模仿教师，没有按证据类型拆分，消融也有混淆。<br>Notion 精读：<a href="https://app.notion.com/41c466b80f7581488237c67999c7c838">https://app.notion.com/41c466b80f7581488237c67999c7c838</a>
+ER  - 
+
+TY  - RPRT
+TI  - Beyond Retrieval: Progressive Latent Memory Evolution for Streaming Video Understanding
+AU  - Hongyu Qu
+AU  - Guangming Yao
+AU  - Ling Xing
+AU  - Xiaobin Hu
+AU  - Rongxing Ding
+AU  - Guibin Zhang
+AU  - Fan Zhang
+AU  - Yi Yuan
+AU  - Xiangbo Shu
+AU  - Shuicheng Yan
+PY  - 2026
+DA  - 2026/09/03
+AB  - Streaming video understanding requires multimodal large language models (MLLMs) to process continuous visual inputs and respond to user queries under strict causality and bounded memory. Existing approaches typically compress historical observations into an external memory bank and retrieve query-relevant evidence as additional visual context. Though effective, this store-and-retrieve paradigm keeps historical evidence as external visual context, preventing it from being internalized into a compact, evolving latent memory that can continuously guide streaming reasoning. To bridge this gap, we introduce LatentStream, a progressive latent working memory framework that shifts streaming memory from store-and-retrieve to retrieve-and-internalize. Specifically, LatentStream comprises three coordinated components. First, Query-agnostic Hierarchical Streaming Memory organizes visual history into short-, mid-, and long-term levels under a fixed memory budget through Jenks-guided adaptive consolidation. Once a query arrives, Hierarchical Latent Memory Evolution equips groups of latent memory tokens with progressively expanding memory receptive fields, enabling them to iteratively retrieve historical evidence from their corresponding scopes and internalize it into a compact, fixed-length latent memory. Finally, Progressive Confidence-guided Latent Memory Optimization constructs a hierarchical progression reward from group-wise predictive entropy and jointly refines the latent memory tokens and retrieved evidence, encouraging increasingly confident streaming reasoning. Extensive experiments demonstrate that LatentStream achieves new state-of-the-art results on existing online and offline video benchmarks.
+UR  - https://arxiv.org/abs/2609.04131
+L1  - https://arxiv.org/pdf/2609.04131
+PB  - arXiv
+SN  - arXiv:2609.04131
+J2  - LatentStream
+ST  - LatentStream
+KW  - vlm_agentic_rl
+KW  - 模态:视频
+KW  - 重要性:重要
+N1  - 发表：arXiv 预印本（2026-09）<br>一句话结论：免训练：问题来了以后，把检索到的历史证据通过测试时优化「吸收」进 6 个隐向量 token，奖励是模型自己的置信度（熵低）。OVO-Bench +10.2，但不加任何检索、只优化置信度就能涨 4.3，提升未必来自记忆。<br>Notion 精读：<a href="https://app.notion.com/41d466b80f7581c8a2b8eb9aa6c18526">https://app.notion.com/41d466b80f7581c8a2b8eb9aa6c18526</a>
+ER  - 
+
+TY  - RPRT
+TI  - When Should a VLM Look? Paying Only for Visual Calls That Were Needed and Used
+AU  - Kunyu Peng
+AU  - Junming Liu
+AU  - Ruiqi He
+AU  - Qingzhuo Wang
+AU  - Jianzhong Qi
+AU  - Xianhui Liu
+PY  - 2026
+DA  - 2026/09/19
+AB  - Vision-language agents that crop and zoom are trained with rewards that credit a successful tool call, yet a successful call does not show that the model needed to look or used the pixels it received. On our cold-start checkpoint only 10% to 12% of visual calls were both needed and used, and released agents make spurious calls 36% to 87% of the time on individual benchmarks. Outcome rewards, judge rewards, and branch probes each observe one side of this failure, and about two thirds of what an outcome reward pays goes to calls that were neither needed nor used. CounterCredit asks both questions of every image-returning call at its realized pre-call state, using the policy's own gold-answer score. A decision value compares the realized visual branch with answering immediately; an evidence value compares the returned crop with random same-size patches substituted into the same call. A call verified on both earns cashback and every other executed call pays rent; the price is bounded so that every correct trajectory outranks every wrong one, and a dual-channel GRPO advantage keeps the price in its own units. From the same cold start, prompt pool, and budget, CounterCredit reaches 89.5% on V*, 80.2% on HR-Bench-4K, and 76.4% on HR-Bench-8K, 6.3 to 9.4 points above outcome-only GRPO at 1.78 against 1.84 calls per question, and lowers the spurious-call rate to 31% to 36%, the lowest among the agents evaluated. The same recipe lifts a Qwen3-VL-8B base from 75.4 to 80.8 on average.
+UR  - https://arxiv.org/abs/2609.22910
+L1  - https://arxiv.org/pdf/2609.22910
+PB  - arXiv
+SN  - arXiv:2609.22910
+J2  - CounterCredit
+ST  - CounterCredit
+KW  - vlm_agentic_rl
+KW  - 模态:图像
+KW  - 重要性:核心
+N1  - 发表：arXiv 预印本（同济 / 南开 / 墨尔本大学）<br>一句话结论：用反事实探针检查每次裁剪「是否真的需要、像素是否真的被用上」，只为两者都满足的调用付费；比只用结果奖励高 6–9 点。也证明奖励对了时像素可以承重。只做了图像裁剪。<br>Notion 精读：<a href="https://app.notion.com/41a466b80f758123aaa7cc685ffa4b7f">https://app.notion.com/41a466b80f758123aaa7cc685ffa4b7f</a>
+ER  - 
+
+TY  - RPRT
+TI  - Sprout: Building Dynamic Memory While Reasoning for Agentic Video Understanding
+AU  - Wei Chen
+AU  - Xuanyu Zheng
+AU  - Yancheng Long
+AU  - Haoyang Xu
+AU  - Kaiyu Jiang
+AU  - Bin Wen
+AU  - Tingting Gao
+AU  - Han Li
+AU  - Long Chen
+PY  - 2026
+DA  - 2026/09/28
+AB  - Long video understanding relies on video memory to overcome the context limits of multimodal large language models. Existing methods follow a build-then-reasoning pipeline: memory is built offline for the entire video, then reasoned over as a static source. In practice a long video is shared by several questions, and this pipeline is costly at both ends: with few questions, building memory for the whole video costs far more than answering them; with many questions, the memory is never updated, so what is learned while answering questions is lost to the next question. To alleviate these, we introduce Sprout, an agentic framework that builds memory while reasoning: a temporal tree that sprouts detailed nodes as questions are answered. The agent watches the video segment by segment at a low frame rate, stopping when the current question can be answered, remembers each segment as a coarse node of the tree, and revisits key intervals at a higher frame rate to refine the tree with the recovered details. Once a segment is recorded as text, its video input is removed from the context history, while the original video remains reachable through the video tools. The memory tree and prior question--answer records persist across questions, so the memory is online and dynamic: built from the first question onward and updated by every question thereafter. We find that replacing accumulated video inputs with textual memory substantially reduces context usage while maintaining accuracy, with slight improvements in some settings. Across benchmarks on three models, Sprout achieves competitive or improved accuracy relative to representative offline memory methods, with no upfront construction stage and lower context cost per question.
+UR  - https://arxiv.org/abs/2609.35497
+L1  - https://arxiv.org/pdf/2609.35497
+PB  - arXiv
+SN  - arXiv:2609.35497
+J2  - Sprout
+ST  - Sprout
+KW  - vlm_agentic_rl
+KW  - 模态:视频
+KW  - 重要性:重要
+N1  - 发表：arXiv 预印本（HKUST / 可灵 AI）<br>一句话结论：问题来了才开始低帧率分段看，边看边把内容写成文字记忆树，需要细节时用高帧率回看；不训练。写成文字后丢掉画面并不降低准确率，和「像素冗余」一致。<br>Notion 精读：<a href="https://app.notion.com/41c466b80f758135a99cf651c183f6e8">https://app.notion.com/41c466b80f758135a99cf651c183f6e8</a>
+ER  - 
+
+TY  - RPRT
+TI  - Memory as Weights: Internalizing Long-Term History for Streaming Videos
+AU  - Zhuoming Liu
+AU  - Jinhong Lin
+AU  - Lin Zhang
+AU  - Yiwu Zhong
+AU  - Yin Li
+PY  - 2026
+DA  - 2026/10/15
+AB  - Streaming vision-language models (VLMs) must continuously integrate information from the past while remaining responsive to current observations and user queries. Existing memory mechanisms typically compress, retrieve, or cache historical observations and reintroduce them into the input context, forcing historical memory and current observations to compete for limited context. We propose MaLoW, a streaming memory framework that instead internalizes historical context into evolving lightweight parameter updates. MaLoW uses a recurrent HyperNetwork to incrementally consolidate incoming video observations into fixed-size LoRA weights, allowing historical information to be carried forward without revisiting the full video stream. In doing so, MaLoW represents history as weights, while keeping the current observation as input. To support training, we further construct MaLoW-Instruct, a large-scale streaming video dataset containing 381K question-answer pairs over 56K videos. We conduct extensive experiments to demonstrate that MaLoW achieves strong performance on OVO-Bench, StreamingBench, and StreamArena. On the backward split of OVO-Bench, MaLoW outperforms prior memory approaches by 3.9% to 11.8% across different video backbones while incurring only modest latency overhead. Beyond streaming video understanding, MaLoW also generalizes to vision-language-action models, improving the action success rate on Simpler WidowX by 9.3%.
+UR  - https://arxiv.org/abs/2610.22070
+L1  - https://arxiv.org/pdf/2610.22070
+PB  - arXiv
+SN  - arXiv:2610.22070
+J2  - MaLoW
+ST  - MaLoW
+KW  - vlm_agentic_rl
+KW  - 模态:视频
+KW  - 重要性:重要
+N1  - 发表：arXiv 预印本（2026-10）<br>一句话结论：用循环超网络把历史视频压成 rank-8 LoRA 权重，冻结底模只看最近 2 秒；Qwen3-VL-4B 上 OVO-Bench 57.3→69.3。本质仍是事先不知道问题、不能回看的有损记忆，且缺「同数据微调不加记忆」的对照。<br>Notion 精读：<a href="https://app.notion.com/41d466b80f75818fa7d5d904f6a59c1a">https://app.notion.com/41d466b80f75818fa7d5d904f6a59c1a</a>
+ER  - 
+
+TY  - RPRT
+TI  - StreamMem: Query-Agnostic KV Cache Memory for Streaming Video Understanding
+AU  - Yanlai Yang
+AU  - Zhuokai Zhao
+AU  - Satya Narayan Shukla
+AU  - Aashu Singh
+AU  - Shlok Kumar Mishra
+AU  - Lizhu Zhang
+AU  - Mengye Ren
+PY  - 2025
+DA  - 2025/08/21
+AB  - Multimodal large language models (MLLMs) have made significant progress in visual-language reasoning, but their ability to efficiently handle long videos remains limited. Despite recent advances in long-context MLLMs, storing and attending to the key-value (KV) cache for long visual contexts incurs substantial memory and computational overhead. Existing visual compression methods require either encoding the entire visual context before compression or having access to the questions in advance, which is impractical for long video understanding and multi-turn conversational settings. In this work, we propose StreamMem, a query-agnostic KV cache memory mechanism for streaming video understanding. Specifically, StreamMem encodes new video frames in a streaming manner, compressing the KV cache using attention scores between visual tokens and generic query tokens, while maintaining a fixed-size KV memory to enable efficient question answering (QA) in memory-constrained, long-video scenarios. Evaluation on three long video understanding and two streaming video question answering benchmarks shows that StreamMem achieves state-of-the-art performance in query-agnostic KV cache compression and is competitive with query-aware compression approaches.
+UR  - https://arxiv.org/abs/2508.15717
+L1  - https://arxiv.org/pdf/2508.15717
+PB  - arXiv
+SN  - arXiv:2508.15717
+J2  - StreamMem
+ST  - StreamMem
+KW  - vlm_agentic_rl
+KW  - 模态:视频
+KW  - 重要性:重要
+N1  - 发表：arXiv 预印本（NYU / Meta）<br>一句话结论：用对话模板 token 当「代理问题」，在不知道问题的情况下压缩 KV 到固定大小。自家消融表明：在 MLVU 上，知道真实问题只多 1.2 分，6K 缓存等于全量 50K。标准基准对「不知道问题」不敏感。<br>Notion 精读：<a href="https://app.notion.com/41c466b80f7581dd8956d77565355900">https://app.notion.com/41c466b80f7581dd8956d77565355900</a>
+ER  - 
+
+TY  - RPRT
+TI  - Video Active Perception: Effective Inference-Time Long-Form Video Understanding with Vision-Language Models
+AU  - Martin Q. Ma
+AU  - Willis Guo
+AU  - Aditya Agrawal
+AU  - Ankit Gupta
+AU  - Paul Pu Liang
+AU  - Ruslan Salakhutdinov
+AU  - Louis-Philippe Morency
+PY  - 2026
+DA  - 2026/05/03
+AB  - Large vision-language models (VLMs) have advanced multimodal tasks such as video question answering (QA). However, VLMs face the challenge of selecting frames effectively and efficiently, as standard uniform sampling is expensive and performance may plateau. Inspired by active perception theory, which posits that models gain information by acquiring data that differs from their expectations, we introduce Video Active Perception (VAP), a training-free method to enhance long-form video QA using VLMs. Our approach treats keyframe selection as data acquisition in active perception and leverages a lightweight text-conditioned video generation model to represent prior world knowledge. Empirically, VAP achieves state-of-the-art zero-shot results on long-form or reasoning video QA datasets such as EgoSchema, NExT-QA, ActivityNet-QA, IntentQA, and CLEVRER, achieving an increase of up to 5.6 x frame efficiency by frames per question over standard GPT-4o, Gemini 1.5 Pro, and LLaVA-OV. Moreover, VAP shows stronger reasoning abilities than previous methods and effectively selects keyframes relevant to questions. These findings highlight the potential of leveraging active perception to improve the frame effectiveness and efficiency of long-form video QA.
+UR  - https://arxiv.org/abs/2605.01662
+L1  - https://arxiv.org/pdf/2605.01662
+PB  - arXiv
+SN  - arXiv:2605.01662
+J2  - VAP
+ST  - VAP
+KW  - vlm_agentic_rl
+KW  - 模态:视频
+KW  - 重要性:参考
+N1  - 发表：ICCV 2025 Workshop（arXiv 2026-05）<br>一句话结论：用视频生成模型（CogVideoX，3D VAE + 扩散）根据少量帧和题目「想象」整段视频，挑和想象差别最大的 32 帧给 VLM。是「生成模型/VAE + 视频问答」最直接的实例，但相对均匀 32 帧的提升很小且计算很重。<br>Notion 精读：<a href="https://app.notion.com/41d466b80f75819984cbe65b1d85337e">https://app.notion.com/41d466b80f75819984cbe65b1d85337e</a>
+ER  - 
+
+TY  - RPRT
+TI  - VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding
+AU  - Yongchao Xu
+AU  - Bowen Ye
+AU  - Jiefeng Gan
+AU  - Junkai Ma
+AU  - Wenzhao Li
+AU  - Sen Tao
+AU  - Yi Wei
+AU  - Jiawei Liu
+PY  - 2026
+DA  - 2026/10/07
+AB  - Long video understanding increasingly relies on external memory to organize massive visual streams into compact representations. However, most memory-based methods dynamically adapt how information is retrieved for different questions, while largely fixing what is remembered. This mismatch makes missing details costly to recover, whereas stored information is valuable only when it can be reliably retrieved. To address this issue, we propose VideoEvolve, a novel self-evolving framework that jointly evolves memory and retrieval for long video understanding. Specifically, starting from a coarse low-frame-rate overview, VideoEvolve couples a Memory Evolver for selective memory augmentation with a Retrieval Evolver for adaptive retrieval over the evolving memory. We then co-evolve the two Evolvers through alternating agentic reinforcement learning (Agentic RL), updating one while freezing the other. To steer this alternating evolution, Bottleneck-Aware Evolution Feedback (BEF) identifies whether the current bottleneck lies in memory or retrieval and directs optimization toward the more limiting side. Furthermore, VideoEvolve introduces Capability-Aware Evolution Feedback (CEF) to alleviate downstream feedback from over-specializing memory to a fixed set of training questions, shifting training toward underdeveloped yet learnable video capabilities. By integrating Agentic RL with BEF and CEF, VideoEvolve transforms downstream reasoning experience into transferable capability updates, providing a concrete path from static long-video systems toward experience-driven, self-improving multimodal intelligence. Extensive experiments on multiple long video understanding benchmarks demonstrate the effectiveness of VideoEvolve.
+UR  - https://arxiv.org/abs/2610.10183
+L1  - https://arxiv.org/pdf/2610.10183
+PB  - arXiv
+SN  - arXiv:2610.10183
+J2  - VideoEvolve
+ST  - VideoEvolve
+KW  - vlm_agentic_rl
+KW  - 模态:视频
+KW  - 重要性:核心
+N1  - 发表：arXiv 预印本（阿里 / 中科大等，2026-10）<br>一句话结论：用交替智能体 RL 同时训练「记什么」和「怎么取」，并用「只用记忆 vs 允许回看」的配对结果判断瓶颈在哪侧。和我们最接近，但只把这个判断当训练信号，没有按能力类型报告差距；写记忆用的是 27B 大模型，对比不对等。<br>Notion 精读：<a href="https://app.notion.com/41d466b80f75815bb13ce884f4de9aab">https://app.notion.com/41d466b80f75815bb13ce884f4de9aab</a>
+ER  - 
+
+TY  - RPRT
+TI  - MG-VQA: Manipulation Grounded Visual Question Answering with VLMs
+AU  - Vineet Bhat
+AU  - Mikaela Angelina Uy
+AU  - Siyi Chen
+AU  - Chan Hee Song
+AU  - Alex Zook
+AU  - Xuning Yang
+AU  - Stan Birchfield
+AU  - Valts Blukis
+AU  - Jonathan Tremblay
+PY  - 2026
+DA  - 2026/08/17
+AB  - Vision-language models (VLMs) have shown promising spatial reasoning capabilities from static visual inputs, where the evidence needed to answer a question is available in the provided views. However, in cluttered environments, answer-relevant evidence may be occluded rather than absent: an object may lie beneath a pile, be covered by another object, or have identifying information facing away from the camera. Answering such questions requires physical interaction to reveal the hidden evidence. We formalize this setting as Manipulation-Grounded Visual Question Answering (MG-VQA), where an agent answers a question about an initially cluttered scene by using manipulation as an intermediate evidence-gathering operation. We introduce MG-VQA-Bench, comprising 600 human-verified questions across four spatial reasoning tasks, and evaluate it in a cluttered tabletop interactive environment. Eight VLMs are evaluated under three levels of environment access: Direct (image only), Perception (pointing, segmentation, and scene graphs), and Manipulation (perception, grasping, and pushing). Across all models, Direct and Perception achieve average success rates of 36.2% and 37.6%, respectively, only slightly above an image-blind chance baseline of 32.7%. In contrast, Manipulation raises average success to 56.8% (40.8-83.0% across models). Stronger tool-calling VLMs, GPT~6~Astra (83.0%) and Gemini~3.8~Flash (69.3%), search persistently and re-ground after unsuccessful interactions, while weaker models often answer without gathering sufficient evidence or stop prematurely after failed actions. Our results highlight the need for VLM agents that use manipulation for persistent, physically grounded evidence gathering and recovery. Code and benchmark is available here: https://github.com/vineet2104/MG-VQA
+UR  - https://arxiv.org/abs/2608.17129
+L1  - https://arxiv.org/pdf/2608.17129
+PB  - arXiv
+SN  - arXiv:2608.17129
+J2  - MG-VQA
+ST  - MG-VQA
+KW  - vlm_agentic_rl
+KW  - 模态:具身
+KW  - 重要性:重要
+N1  - 发表：arXiv 预印本（NVIDIA）<br>一句话结论：答案证据被遮挡、必须靠机械臂操作揭示的具身问答基准；不操作时所有模型只比不看图的随机基线高一点，是「信息缺口天然存在」的强证据。只评测、不训练。<br>Notion 精读：<a href="https://app.notion.com/41a466b80f758139b599dc0eda537566">https://app.notion.com/41a466b80f758139b599dc0eda537566</a>
+ER  - 
